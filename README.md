@@ -394,3 +394,48 @@ Realiza consultas reales y puede generar cargos.
 
 Pruebas del pipeline: `python -m pytest tests/test_text_pipeline.py -v`.
 Resultado observado: 10 passed in 0.07s.
+
+## Métricas léxicas — Bloque 16
+
+`src/text_metrics.py` implementa:
+
+- `count_matches`: cuenta coincidencias respetando las repeticiones.
+- `calculate_precision_recall_f1`: calcula precisión, recall y F1.
+- `calculate_metrics`: procesa ambos textos antes de medirlos.
+- `summarize_metrics`: promedia cada métrica dando igual peso a cada caso.
+
+### Evaluación de respuestas reales conservadas
+
+Se reutilizaron las tres respuestas de Gemini guardadas en el Bloque 15.
+Esta evaluación no realizó nuevas consultas a la API.
+
+| Caso                | Precisión | Recall |     F1 |
+| ------------------- | --------: | -----: | -----: |
+| Firma requerida     |    53,8 % | 70,0 % | 60,9 % |
+| Imputación mensual  |    12,5 % | 11,1 % | 11,8 % |
+| Exámenes rechazados |    40,0 % | 36,4 % | 38,1 % |
+| Promedio por caso   |    35,4 % | 39,2 % | 36,9 % |
+
+Los porcentajes miden coincidencia léxica, no corrección factual.
+El F1 promedio es el promedio de los F1 individuales.
+Ordenar por menor F1 orienta la revisión, pero no identifica
+automáticamente las respuestas incorrectas.
+
+La evidencia conserva preguntas, referencias, respuestas, métricas,
+promedios y la identificación del archivo de origen.
+
+[Resultados de métricas](docs/evidencias/metrics_results_20261210_010420_367242.json)
+
+Ejecutar la evaluación sobre la evidencia del Bloque 15:
+
+```bash
+python -m src.metrics_trial
+```
+
+Ejecutar todas las pruebas:
+
+```bash
+python -m pytest tests/ -v
+```
+
+Resultado observado: 40 passed in 0.25s.
