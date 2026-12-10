@@ -1,0 +1,317 @@
+{
+  "started_at": "2026-12-10T01:13:02.298980-03:00",
+  "configuration": {
+    "model": "gemini-3.1-flash-lite",
+    "system_instruction": "Responde en español con una sola frase breve, sin Markdown. Usa únicamente las reglas y antecedentes de la pregunta. No inventes reglas, fechas, tarifas ni autorizaciones.",
+    "cases": [
+      {
+        "id": "case_01",
+        "question": "La firma es requisito para cobrar un examen. ¿Se puede cobrar si todavía no está firmado?",
+        "reference": "No, la firma es requisito para el cobro."
+      },
+      {
+        "id": "case_02",
+        "question": "La firma es requisito para pagar al médico informante. ¿Se puede autorizar el pago de un examen aún no firmado?",
+        "reference": "No, la firma es requisito para el pago médico."
+      },
+      {
+        "id": "case_03",
+        "question": "Un examen ya está firmado, pero no liberado. No se exige liberación para cobrar. ¿Debe esperarse su liberación?",
+        "reference": "No es necesario esperar la liberación para el cobro."
+      },
+      {
+        "id": "case_04",
+        "question": "Un examen ya está firmado, pero no liberado. No se exige liberación para pagar al médico. ¿Debe esperarse?",
+        "reference": "No es necesario esperar la liberación para el pago médico."
+      },
+      {
+        "id": "case_05",
+        "question": "La firma habilita el cobro, pero la fecha de imputación mensual sigue sin confirmarse. ¿La firma permite elegir automáticamente el mes?",
+        "reference": "No, la regla de imputación mensual sigue pendiente de confirmación."
+      },
+      {
+        "id": "case_06",
+        "question": "La fecha que determina la imputación mensual no está confirmada. ¿Debe asumirse que es la fecha de ingreso?",
+        "reference": "No debe asumirse la fecha de ingreso sin confirmar la regla."
+      },
+      {
+        "id": "case_07",
+        "question": "La fecha que determina la imputación mensual no está confirmada. ¿Debe asumirse que es la fecha de firma?",
+        "reference": "No debe asumirse la fecha de firma sin confirmar la regla."
+      },
+      {
+        "id": "case_08",
+        "question": "El período mensual comprende del día uno al último día del mes. ¿Qué intervalo comprende el período?",
+        "reference": "El período comprende desde el día uno hasta el último día del mes."
+      },
+      {
+        "id": "case_09",
+        "question": "El tratamiento financiero de exámenes rechazados no está definido. ¿Corresponde excluirlos automáticamente del cobro?",
+        "reference": "No corresponde excluirlos automáticamente sin definir la regla."
+      },
+      {
+        "id": "case_10",
+        "question": "El tratamiento financiero de exámenes rechazados no está definido. ¿Corresponde pagarlos automáticamente al médico?",
+        "reference": "No corresponde pagarlos automáticamente sin definir la regla."
+      },
+      {
+        "id": "case_11",
+        "question": "Un examen está rechazado y no se informó si tiene firma. ¿Puede afirmarse que no está firmado?",
+        "reference": "No puede inferirse la ausencia de firma a partir del rechazo."
+      },
+      {
+        "id": "case_12",
+        "question": "Un examen está rechazado y no se informó si tiene firma. ¿Puede afirmarse que está firmado?",
+        "reference": "No puede inferirse la presencia de firma a partir del rechazo."
+      },
+      {
+        "id": "case_13",
+        "question": "Un identificador aparece en dos períodos y podría corresponder a una actualización del mismo examen. ¿Eso demuestra un error?",
+        "reference": "La repetición entre períodos no demuestra por sí sola un error."
+      },
+      {
+        "id": "case_14",
+        "question": "Un identificador aparece en dos períodos. La repetición podría representar seguimiento. ¿Debe borrarse automáticamente?",
+        "reference": "No debe eliminarse automáticamente el registro repetido."
+      },
+      {
+        "id": "case_15",
+        "question": "El mismo examen aparece actualizado en otro período. ¿Qué debe revisarse para evitar un cobro duplicado?",
+        "reference": "Deben revisarse los cobros anteriores del mismo examen."
+      },
+      {
+        "id": "case_16",
+        "question": "El mismo examen aparece actualizado en otro período. ¿Qué debe revisarse para evitar un pago duplicado?",
+        "reference": "Deben revisarse los pagos anteriores del mismo examen."
+      },
+      {
+        "id": "case_17",
+        "question": "Una regla de negocio necesaria para resolver un caso no está confirmada. ¿Qué debe hacerse con ese caso?",
+        "reference": "El caso debe señalarse para revisión humana."
+      },
+      {
+        "id": "case_18",
+        "question": "La IA explica hallazgos y una persona aprueba cobros y pagos. ¿Quién tiene la aprobación final?",
+        "reference": "La aprobación final de cobros y pagos corresponde a una persona."
+      },
+      {
+        "id": "case_19",
+        "question": "Los cálculos financieros deben usar reglas explícitas en Python. ¿Qué función cumple la IA?",
+        "reference": "La IA explica los hallazgos y prepara resúmenes para revisión humana."
+      },
+      {
+        "id": "case_20",
+        "question": "No se proporcionó una tarifa para calcular un importe. ¿Debe inventarse una tarifa para completar el cálculo?",
+        "reference": "No debe inventarse una tarifa ni un importe."
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "case_01",
+      "question": "La firma es requisito para cobrar un examen. ¿Se puede cobrar si todavía no está firmado?",
+      "reference": "No, la firma es requisito para el cobro.",
+      "generated_at": "2026-12-10T01:13:05.052843-03:00",
+      "response": "No, no se puede cobrar porque la firma es un requisito indispensable.",
+      "precision": 0.4166666666666667,
+      "recall": 0.625,
+      "f1": 0.5
+    },
+    {
+      "id": "case_02",
+      "question": "La firma es requisito para pagar al médico informante. ¿Se puede autorizar el pago de un examen aún no firmado?",
+      "reference": "No, la firma es requisito para el pago médico.",
+      "generated_at": "2026-12-10T01:13:10.304540-03:00",
+      "response": "No es posible autorizar el pago debido a que la firma es un requisito indispensable.",
+      "precision": 0.4666666666666667,
+      "recall": 0.7777777777777778,
+      "f1": 0.5833333333333334
+    },
+    {
+      "id": "case_03",
+      "question": "Un examen ya está firmado, pero no liberado. No se exige liberación para cobrar. ¿Debe esperarse su liberación?",
+      "reference": "No es necesario esperar la liberación para el cobro.",
+      "generated_at": "2026-12-10T01:13:19.130819-03:00",
+      "response": "No es necesario esperar la liberación ya que no se exige para el cobro.",
+      "precision": 0.6428571428571429,
+      "recall": 1.0,
+      "f1": 0.782608695652174
+    },
+    {
+      "id": "case_04",
+      "question": "Un examen ya está firmado, pero no liberado. No se exige liberación para pagar al médico. ¿Debe esperarse?",
+      "reference": "No es necesario esperar la liberación para el pago médico.",
+      "generated_at": "2026-12-10T01:13:20.477058-03:00",
+      "response": "No es necesario esperar porque la liberación no es un requisito para realizar el pago al médico.",
+      "precision": 0.5882352941176471,
+      "recall": 1.0,
+      "f1": 0.7407407407407407
+    },
+    {
+      "id": "case_05",
+      "question": "La firma habilita el cobro, pero la fecha de imputación mensual sigue sin confirmarse. ¿La firma permite elegir automáticamente el mes?",
+      "reference": "No, la regla de imputación mensual sigue pendiente de confirmación.",
+      "generated_at": "2026-12-10T01:13:27.673707-03:00",
+      "response": "La firma habilita el cobro, pero no permite elegir automáticamente el mes de imputación.",
+      "precision": 0.2857142857142857,
+      "recall": 0.4,
+      "f1": 0.3333333333333333
+    },
+    {
+      "id": "case_06",
+      "question": "La fecha que determina la imputación mensual no está confirmada. ¿Debe asumirse que es la fecha de ingreso?",
+      "reference": "No debe asumirse la fecha de ingreso sin confirmar la regla.",
+      "generated_at": "2026-12-10T01:13:34.987036-03:00",
+      "response": "No debe asumirse ninguna fecha si esta no ha sido confirmada conforme a las reglas establecidas.",
+      "precision": 0.25,
+      "recall": 0.36363636363636365,
+      "f1": 0.2962962962962963
+    },
+    {
+      "id": "case_07",
+      "question": "La fecha que determina la imputación mensual no está confirmada. ¿Debe asumirse que es la fecha de firma?",
+      "reference": "No debe asumirse la fecha de firma sin confirmar la regla.",
+      "generated_at": "2026-12-10T01:13:37.920071-03:00",
+      "response": "No se debe asumir esa fecha, ya que la normativa no establece que la imputación corresponda necesariamente al momento de la firma.",
+      "precision": 0.3181818181818182,
+      "recall": 0.6363636363636364,
+      "f1": 0.4242424242424242
+    },
+    {
+      "id": "case_08",
+      "question": "El período mensual comprende del día uno al último día del mes. ¿Qué intervalo comprende el período?",
+      "reference": "El período comprende desde el día uno hasta el último día del mes.",
+      "generated_at": "2026-12-10T01:13:48.917662-03:00",
+      "response": "El período comprende del día uno al último día del mes.",
+      "precision": 0.8181818181818182,
+      "recall": 0.6923076923076923,
+      "f1": 0.7500000000000001
+    },
+    {
+      "id": "case_09",
+      "question": "El tratamiento financiero de exámenes rechazados no está definido. ¿Corresponde excluirlos automáticamente del cobro?",
+      "reference": "No corresponde excluirlos automáticamente sin definir la regla.",
+      "generated_at": "2026-12-10T01:13:52.467074-03:00",
+      "response": "No corresponde excluirlos automáticamente al no existir una normativa definida para ese tratamiento financiero.",
+      "precision": 0.2857142857142857,
+      "recall": 0.5,
+      "f1": 0.36363636363636365
+    },
+    {
+      "id": "case_10",
+      "question": "El tratamiento financiero de exámenes rechazados no está definido. ¿Corresponde pagarlos automáticamente al médico?",
+      "reference": "No corresponde pagarlos automáticamente sin definir la regla.",
+      "generated_at": "2026-12-10T01:21:28.019024-03:00",
+      "response": "No corresponde pagar los exámenes rechazados al médico al no existir una regla definida para su tratamiento financiero.",
+      "precision": 0.16666666666666666,
+      "recall": 0.375,
+      "f1": 0.23076923076923078
+    },
+    {
+      "id": "case_11",
+      "question": "Un examen está rechazado y no se informó si tiene firma. ¿Puede afirmarse que no está firmado?",
+      "reference": "No puede inferirse la ausencia de firma a partir del rechazo.",
+      "generated_at": "2026-12-10T01:21:29.446796-03:00",
+      "response": "No puede afirmarse que no está firmado porque la información proporcionada es insuficiente para determinar ese detalle.",
+      "precision": 0.17647058823529413,
+      "recall": 0.2727272727272727,
+      "f1": 0.21428571428571427
+    },
+    {
+      "id": "case_12",
+      "question": "Un examen está rechazado y no se informó si tiene firma. ¿Puede afirmarse que está firmado?",
+      "reference": "No puede inferirse la presencia de firma a partir del rechazo.",
+      "generated_at": "2026-12-10T01:21:30.762058-03:00",
+      "response": "No puede afirmarse que esté firmado porque la información disponible no lo especifica.",
+      "precision": 0.23076923076923078,
+      "recall": 0.2727272727272727,
+      "f1": 0.24999999999999994
+    },
+    {
+      "id": "case_13",
+      "question": "Un identificador aparece en dos períodos y podría corresponder a una actualización del mismo examen. ¿Eso demuestra un error?",
+      "reference": "La repetición entre períodos no demuestra por sí sola un error.",
+      "generated_at": "2026-12-10T01:21:35.953146-03:00",
+      "response": "No, la presencia de un identificador en dos períodos no demuestra necesariamente un error, ya que puede tratarse de una actualización del mismo examen.",
+      "precision": 0.25,
+      "recall": 0.5454545454545454,
+      "f1": 0.34285714285714286
+    },
+    {
+      "id": "case_14",
+      "question": "Un identificador aparece en dos períodos. La repetición podría representar seguimiento. ¿Debe borrarse automáticamente?",
+      "reference": "No debe eliminarse automáticamente el registro repetido.",
+      "generated_at": "2026-12-10T01:21:47.829585-03:00",
+      "response": "La respuesta depende de las políticas específicas de gestión de datos de la organización, las cuales determinan si la repetición es un error o un seguimiento legítimo.",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    {
+      "id": "case_15",
+      "question": "El mismo examen aparece actualizado en otro período. ¿Qué debe revisarse para evitar un cobro duplicado?",
+      "reference": "Deben revisarse los cobros anteriores del mismo examen.",
+      "generated_at": "2026-12-10T01:21:49.226768-03:00",
+      "response": "Debe revisarse si el examen está incluido en la normativa de cobros vigente para ese período.",
+      "precision": 0.1875,
+      "recall": 0.375,
+      "f1": 0.25
+    },
+    {
+      "id": "case_16",
+      "question": "El mismo examen aparece actualizado en otro período. ¿Qué debe revisarse para evitar un pago duplicado?",
+      "reference": "Deben revisarse los pagos anteriores del mismo examen.",
+      "generated_at": "2026-12-10T01:21:57.273426-03:00",
+      "response": "Debe revisarse si el examen está incluido en la cobertura o si ya fue facturado previamente.",
+      "precision": 0.125,
+      "recall": 0.25,
+      "f1": 0.16666666666666666
+    },
+    {
+      "id": "case_17",
+      "question": "Una regla de negocio necesaria para resolver un caso no está confirmada. ¿Qué debe hacerse con ese caso?",
+      "reference": "El caso debe señalarse para revisión humana.",
+      "generated_at": "2026-12-10T01:22:05.284094-03:00",
+      "response": "El caso debe ponerse en espera hasta que la regla sea confirmada por la instancia correspondiente.",
+      "precision": 0.1875,
+      "recall": 0.42857142857142855,
+      "f1": 0.26086956521739124
+    },
+    {
+      "id": "case_18",
+      "question": "La IA explica hallazgos y una persona aprueba cobros y pagos. ¿Quién tiene la aprobación final?",
+      "reference": "La aprobación final de cobros y pagos corresponde a una persona.",
+      "generated_at": "2026-12-10T01:22:15.148495-03:00",
+      "response": "La persona tiene la aprobación final.",
+      "precision": 0.6666666666666666,
+      "recall": 0.36363636363636365,
+      "f1": 0.4705882352941177
+    },
+    {
+      "id": "case_19",
+      "question": "Los cálculos financieros deben usar reglas explícitas en Python. ¿Qué función cumple la IA?",
+      "reference": "La IA explica los hallazgos y prepara resúmenes para revisión humana.",
+      "generated_at": "2026-12-10T01:22:24.988541-03:00",
+      "response": "La IA cumple la función de ejecutar o implementar las reglas financieras previamente definidas mediante código en Python.",
+      "precision": 0.1111111111111111,
+      "recall": 0.18181818181818182,
+      "f1": 0.13793103448275862
+    },
+    {
+      "id": "case_20",
+      "question": "No se proporcionó una tarifa para calcular un importe. ¿Debe inventarse una tarifa para completar el cálculo?",
+      "reference": "No debe inventarse una tarifa ni un importe.",
+      "generated_at": "2026-12-10T01:23:27.570949-03:00",
+      "response": "No debe inventarse ninguna tarifa puesto que no existe información para realizar el cálculo.",
+      "precision": 0.2857142857142857,
+      "recall": 0.5,
+      "f1": 0.36363636363636365
+    }
+  ],
+  "summary": {
+    "mean_precision": 0.3229808263631793,
+    "mean_recall": 0.47800102675102674,
+    "mean_f1": 0.3730897570222026
+  },
+  "updated_at": "2026-12-10T01:23:27.571013-03:00"
+}

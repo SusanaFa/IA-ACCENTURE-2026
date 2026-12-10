@@ -439,3 +439,27 @@ python -m pytest tests/ -v
 ```
 
 Resultado observado: 40 passed in 0.25s.
+
+## Interpretación cualitativa — Bloque 17
+
+Se generaron y evaluaron 20 respuestas reales sobre escenarios del prototipo.
+
+Promedios por caso:
+
+- Precisión: 32,3 %.
+- Recall: 47,8 %.
+- F1: 37,3 %.
+
+Se revisaron manualmente diez casos: cinco con menor F1 y cinco con
+mayor F1, aplicando corrección factual, completitud y contradicción.
+
+- [Resultados y respuestas originales](docs/evidencias/evaluation_results.json)
+- [Revisión manual](docs/manual_review.md)
+- [Límites y recomendación de uso](docs/metric_limits.md)
+
+El ensayo se retomó después de un timeout, conservando las nueve
+respuestas ya guardadas. Ese incidente no fue un HTTP 429.
+
+La revisión identifica limitaciones tanto de la métrica como del
+contexto proporcionado en las preguntas. Los puntajes no autorizan
+operaciones financieras ni sustituyen la revisión humana.
