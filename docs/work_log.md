@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-17 — Salvaguarda para consultas de liberación
+
+- Tras el error persistente en dos respuestas reales, se incorporó una regla explícita para preguntas que contengan «liberaci»: si se recupera `02_firma.txt`, la respuesta mostrada explica la condición confirmada para cobro y pago y aclara que la fuente no define el orden de firma y liberación; si no se recupera, pide revisión humana. La traza conserva `model_answer` y `guard_applied` para no ocultar la respuesta original.
+- La coincidencia textual es limitada y no garantiza cubrir todas las formulaciones ni validar cualquier respuesta RAG. Suite local: 90 pruebas aprobadas y siete advertencias. La verificación real de la salvaguarda quedó solicitada a la usuaria; la réplica guiada del bloque 25 y el costo total del RAG siguen pendientes.
+
 ## 2026-12-17 — Ejecución real RAG y error persistente
 
 - La usuaria ejecutó el ensayo autorizado con `gemini-embedding-001` y `gemini-3.1-flash-lite`. La evidencia `docs/evidencias/rag_trial_01.jsonl` contiene indexación y ocho casos; media de precisión por fragmento 0,375, recall 1,0, tiempo de indexación 1,54 s y tiempo total medio por consulta 4,91 s. Etiquetas y corpus son pequeños; las métricas no garantizan respuestas correctas. No se registraron tokens de embeddings ni tarifas, por lo que el costo total es desconocido.

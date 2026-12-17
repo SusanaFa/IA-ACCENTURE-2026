@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **89 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **90 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -706,9 +706,12 @@ En el caso «¿Hay que esperar la liberación?», la primera respuesta atribuyó
 la espera a la firma, una condición no confirmada. Tras ajustar el prompt,
 una [segunda ejecución del caso](docs/evidencias/rag_trial_caso_02.jsonl)
 volvió a relacionar la liberación con cumplir el requisito de firma de forma
-ambigua. **El error sigue pendiente:** recuperar y citar la fuente correcta no
-garantiza interpretarla correctamente. No usar estas respuestas para decisiones
-financieras. El costo total no se pudo calcular porque no se registraron los
+ambigua. Se añadió una salvaguarda local para preguntas que contienen
+«liberaci»: muestra la regla confirmada si recupera la fuente y, si no,
+solicita revisión humana. Guarda la respuesta original en `model_answer`.
+La regla es limitada y su verificación con Gemini está pendiente; recuperar
+y citar la fuente correcta no garantiza interpretarla correctamente. No usar
+estas respuestas para decisiones financieras. El costo total no se pudo calcular porque no se registraron los
 tokens de embeddings ni se proporcionaron tarifas.
 
 La réplica guiada del bloque 25 aún no se ha ejecutado; la actividad indica
@@ -723,7 +726,7 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **89 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **90 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el

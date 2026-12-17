@@ -48,6 +48,18 @@ def test_pipeline_measures_and_estimates_without_guessing_cost(tmp_path):
     assert estimate_generation_cost(None, 1, 2) is None
 
 
+def test_release_guard_preserves_model_answer_and_states_confirmed_rule(tmp_path):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "02_firma.txt").write_text("Firma y liberación.", encoding="utf-8")
+    index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
+    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberación?", k=1)
+    assert result["guard_applied"] is True
+    assert result["model_answer"] == "Respuesta simulada [02_firma.txt]"
+    assert "orden entre firma y liberación" in result["answer"]
+    assert "cobrar al centro y pagar al médico" in result["answer"]
+
+
 def test_metrics_count_unique_sources_and_require_relevance():
     assert retrieval_metrics(["a", "a", "b"], ["a", "c"]) == {
         "precision": 0.5, "recall": 0.5, "retrieved": ["a", "b"], "relevant": ["a", "c"]}
