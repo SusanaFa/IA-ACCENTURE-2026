@@ -44,5 +44,6 @@ def build_rag_prompt(release_path: str | None = None):
         system_prompt = SYSTEM_PROMPT_V2
     return ChatPromptTemplate.from_messages([
         ("system", system_prompt),
-        ("human", "Pregunta:\n{question}\n\nContexto recuperado:\n{context}"),
+        ("human", "Pregunta:\n{question}\n\n--- INICIO CONTEXTO DE REFERENCIA ---\n"
+         "{context}\n--- FIN CONTEXTO DE REFERENCIA ---"),
     ])

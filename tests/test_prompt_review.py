@@ -1,6 +1,6 @@
 import pytest
 from langgraph.types import Command
-from src.prompt_registry import describe_version
+from src.prompt_registry import describe_version, diff_versions, latest_version
 from src.prompt_review import build_review_graph
 from src.rag_prompt import build_rag_prompt
 from src.rag_pipeline import answer_question
@@ -10,6 +10,9 @@ def test_registry_tracks_real_prompt_and_different_fingerprints():
     previous = describe_version("v1")
     current = describe_version("v2")
     assert previous["sha256"] != current["sha256"]
+    assert latest_version()["version"] == "v2"
+    assert current["origin_commit"] == "30614c9"
+    assert any(line.startswith("+") and "liberación" in line for line in diff_versions("v1", "v2"))
     prompt = build_rag_prompt().invoke({"question": "Consulta", "context": "Contexto"})
     assert prompt.to_messages()[0].content == current["text"]
 

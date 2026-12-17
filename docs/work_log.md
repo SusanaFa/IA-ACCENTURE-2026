@@ -1,5 +1,24 @@
 # Registro de trabajo
 
+## 2026-12-17 — Ajustes tras contrastar las consignas 30–32
+
+- Bloque 30: se implementaron puntuación, empates y sensibilidad del método. Con 16 ejemplos de práctica, el criterio de 200 ejemplos es falso; cuatro respuestas permanecen desconocidas. Se exploraron 16 escenarios hipotéticos sin presentarlos como hechos ni adjudicar una ganadora definitiva.
+- Bloque 31: se añadieron `contextvars`, fecha y nivel, conteos de recuperación, motivos y huella de fuente de fragmentos sospechosos, tokens totales y huella del mensaje de sistema. Una sospecha detiene la respuesta y exige revisión humana; se delimita el contexto en el prompt. Las huellas no anonimizan nombres predecibles y el filtro sigue siendo limitado.
+- Bloque 32: se añadieron puntajes y sensibilidad para siete riesgos, con supervisión concreta, y metadatos y comparación de dos versiones reales del mensaje de sistema. Los valores de riesgo son estimaciones provisionales, todas al límite de categoría, y requieren revisión humana. El archivo de selección de prompt sigue siendo falsificable y no constituye un control seguro de producción.
+- Verificación: 112 pruebas locales aprobadas, siete advertencias. No se llamó a API ni se instalaron paquetes; el contenido cambió respecto de los ensayos reales anteriores y necesita nueva evaluación si se pretende demostrar su comportamiento con Gemini.
+
+## 2026-12-17 — Contraste completo de contenidos 30–32
+
+- Tras cerrar el índice lateral se accedió al contenido principal de las nueve páginas del índice: 20470–20472 y 20474–20479, incluidos los ejemplos de las actividades. `20473` mostró error y no aparece en el índice. El detalle y las brechas concretas están en `docs/course_review_30_32.md`.
+- Se identificaron pendientes: método cuantitativo y sensibilidad del bloque 30; trazas, metadatos, filtro y demostraciones del bloque 31; comparación y metadatos de versiones, matriz numérica y sensibilidad del bloque 32. La revisión humana de un despliegue de producción sigue requiriendo controles que el prototipo no implementa.
+- Solo se revisaron páginas y documentación para este paso; no se cambiaron código ni resultados y no se ejecutaron pruebas ni API. Abrir páginas puede actualizar automáticamente su marca de visualización.
+
+## 2026-12-17 — Acceso a contenidos de los bloques 30–32
+
+- A petición de la usuaria se comprobó el índice del curso: identifica nueve páginas, 20470–20472 y 20474–20479, tres por bloque. Al abrir `mod/page/view.php?id=20473`, Skillnest mostró una página de error; ese identificador no figura como página de estos bloques en el índice.
+- Se abrieron las páginas 20470, 20471, 20474, 20475, 20476, 20477 y 20478, además de las actividades 20472 y 20479 previamente abiertas. Se visualizaron parcialmente 20474, 20475 y 20478; el conector no devolvió su contenido principal completo mientras el índice lateral estaba abierto. Abrirlas puede actualizar automáticamente el progreso de visualización. No se envió ninguna entrega.
+- La revisión completa y el contraste de las nueve páginas siguen pendientes. Se solicitó cerrar el índice lateral para permitir al conector leer el contenido; no se afirma que abrir o visualizar una página equivalga a revisarla íntegramente.
+
 ## 2026-12-17 — Selección requerida en el flujo RAG local
 
 - `answer_question` y `rag_trial` exigen ahora una selección de prompt con versión y huella válidas antes de recuperar documentos o consultar un modelo. Una prueba verifica que la ausencia o el rechazo impiden la recuperación; la selección se valida también antes de iniciar el ensayo real.

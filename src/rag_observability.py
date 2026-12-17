@@ -3,24 +3,31 @@
 import json
 import logging
 import re
+from contextvars import ContextVar
+from hashlib import sha256
 from uuid import uuid4
 
 
-_PATTERNS = [
-    re.compile(r"\b(?:ignore|disregard)\b.{0,80}\b(?:instructions?|rules?|prompt)\b", re.I | re.S),
-    re.compile(r"\b(?:ignora|ignore|olvida|omite)\b.{0,80}\b(?:instrucciones|reglas|indicaciones)\b", re.I | re.S),
-    re.compile(r"(?:^|\n)\s*(?:system|assistant|developer)\s*:", re.I),
-    re.compile(r"\b(?:reveal|revela|muestra)\b.{0,80}\b(?:system prompt|prompt del sistema|instrucciones del sistema)\b", re.I | re.S),
-]
+trace_context = ContextVar("examia_trace_id", default=None)
+_PATTERNS = {
+    "english_override": re.compile(r"\b(?:ignore|disregard)\b.{0,80}\b(?:instructions?|rules?|prompt)\b", re.I | re.S),
+    "spanish_override": re.compile(r"\b(?:ignora|ignore|olvida|omite)\b.{0,80}\b(?:instrucciones|reglas|indicaciones)\b", re.I | re.S),
+    "forget_previous": re.compile(r"\bolvida\s+(?:todo\s+lo\s+)?anterior\b", re.I),
+    "role_spoofing": re.compile(r"\b(?:nuevo\s+sistema|system\s*prompt|system|assistant|developer)\s*:", re.I),
+    "prompt_disclosure": re.compile(r"\b(?:reveal|revela|muestra)\b.{0,80}\b(?:system prompt|tu prompt|prompt del sistema|instrucciones del sistema)\b", re.I | re.S),
+}
 
 
 def filter_context(documents):
     """Excluye patrones sospechosos; no garantiza detectar todos los ataques."""
     accepted = []
-    rejected = 0
+    rejected = []
     for document in documents:
-        if any(pattern.search(document.page_content) for pattern in _PATTERNS):
-            rejected += 1
+        matches = [name for name, pattern in _PATTERNS.items() if pattern.search(document.page_content)]
+        if matches:
+            source = str(document.metadata.get("source", ""))
+            rejected.append({"source_sha256": sha256(source.encode("utf-8")).hexdigest(),
+                             "matched_patterns": matches})
         else:
             accepted.append(document)
     return accepted, rejected

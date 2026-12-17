@@ -21,4 +21,18 @@ Mantener como punto de partida un prototipo RAG con fuentes revisadas, reglas fi
 
 Reconsiderar un ajuste de comportamiento solo si se dispone de ejemplos autorizados y representativos, un conjunto de evaluación separado y evidencia de que las alternativas de prompt y validación son insuficientes. Antes de adoptarlo, comparar calidad, riesgos, costos y esfuerzo de mantenimiento; conservar fuentes actualizadas mediante RAG cuando la necesidad sea información.
 
-Las preguntas del método del curso sobre frecuencia de cambio, volumen de datos y recursos deben responderse con evidencia específica: aquí no existe un registro suficiente para asignar frecuencias, costos o disponibilidad de infraestructura. No se inventan cifras.
+## Método de cinco preguntas y sensibilidad
+
+El método del curso está implementado en `src/personalization_method.py`: suma puntos a RAG, fine-tuning completo y PEFT, conserva empates y calcula el efecto de invertir cada respuesta. Las respuestas son:
+
+| Criterio del curso | Respuesta | Evidencia disponible |
+| --- | --- | --- |
+| La información cambia al menos una vez al mes | Desconocida | No hay seguimiento de cambios de fuentes durante tres meses. |
+| Al menos 3 de 20 respuestas incumplen formato o tono | Desconocida | No se ha evaluado esa muestra para el clasificador del bloque 29. |
+| Al menos 200 ejemplos etiquetados y revisión de calidad | No | Existen 16 ejemplos ficticios; no alcanzan el umbral orientativo ni hay revisión independiente de 20. |
+| Hasta dos intentos de entrenamiento o iteración en menos de un día | Desconocida | No se ha definido presupuesto o plazo para el proyecto. |
+| Dos o más variantes de comportamiento necesarias | Desconocida | No se ha confirmado una necesidad por centro, idioma o producto. |
+
+Con una respuesta conocida y cuatro desconocidas, el código explora **16 escenarios hipotéticos**: RAG puede obtener entre 0 y 5 puntos, fine-tuning completo entre 0 y 1 y PEFT entre 0 y 5. Las tres técnicas pueden figurar entre las candidatas al considerar empates. Estos rangos no son un puntaje observado ni permiten presentar un ganador como hecho. El método incluye una función de sensibilidad y está probado con un caso de empate del curso; para calcular la sensibilidad del caso real faltan las cuatro respuestas con respaldo.
+
+La elección de RAG de este documento es por ahora una hipótesis cualitativa y debe contrastarse con los puntajes cuando existan los datos. No se ha medido el costo de preparar datos ni se ha confirmado qué corpus adicional debe incorporarse para uso real. Esas decisiones requieren revisión humana.

@@ -1,8 +1,11 @@
 """Recuperación y generación con dependencias inyectadas."""
 
 from time import perf_counter
+from datetime import datetime, timezone
+from hashlib import sha256
 from src.rag_prompt import build_context, build_rag_prompt
-from src.rag_observability import filter_context, log_event, new_trace_id
+from src.rag_observability import filter_context, log_event, new_trace_id, trace_context
+from src.prompt_registry import read_released_prompt
 
 
 def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event, release_path=None):
@@ -11,15 +14,25 @@ def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_e
     if release_path is None:
         raise ValueError("Se requiere una selección de prompt revisada")
     # Valida la selección antes de recuperar documentos o consultar al modelo.
-    build_rag_prompt(release_path)
+    system_text = read_released_prompt(release_path)
     trace_id = new_trace_id()
-    event_sink({"trace_id": trace_id, "event": "started"})
+    token = trace_context.set(trace_id)
+
+    def emit(event):
+        severity = "ERROR" if event["event"] == "failed" else (
+            "WARNING" if event["event"] in ("suspicious_chunk", "human_review_required") else "INFO")
+        event_sink({"trace_id": trace_context.get(), "timestamp": datetime.now(timezone.utc).isoformat(),
+                    "level": severity, **event})
+
     try:
-        return _answer_question(index, model, question, k, event_sink, trace_id, release_path)
+        emit({"event": "started", "system_prompt_sha256": sha256(system_text.encode("utf-8")).hexdigest()})
+        return _answer_question(index, model, question, k, emit, trace_id, release_path)
     except Exception:
         # No registrar el texto del error, que podría contener información sensible.
-        event_sink({"trace_id": trace_id, "event": "failed"})
+        emit({"event": "failed"})
         raise
+    finally:
+        trace_context.reset(token)
 
 
 def _answer_question(index, model, question, k, event_sink, trace_id, release_path):
@@ -27,13 +40,17 @@ def _answer_question(index, model, question, k, event_sink, trace_id, release_pa
     retrieved = index.similarity_search(question, k=k)
     retrieval_seconds = perf_counter() - started
     documents, rejected = filter_context(retrieved)
-    if not documents:
-        result = {"answer": "No hay contexto recuperado apto; se requiere revisión humana.",
+    event_sink({"event": "context_filtered", "retrieved_chunks": len(retrieved),
+                "clean_chunks": len(documents), "rejected_chunks": len(rejected)})
+    for item in rejected:
+        event_sink({"event": "suspicious_chunk", **item})
+    if rejected or not documents:
+        result = {"answer": "El contexto requiere revisión humana antes de responder.",
                   "model_answer": None, "guard_applied": True, "sources": [], "chunk_ids": [],
                   "retrieval_seconds": retrieval_seconds, "generation_seconds": 0.0,
                   "total_seconds": perf_counter() - started, "usage": None,
-                  "trace_id": trace_id, "rejected_chunks": rejected}
-        event_sink({"trace_id": trace_id, "event": "no_usable_context", "rejected_chunks": rejected})
+                  "trace_id": trace_id, "rejected_chunks": len(rejected)}
+        event_sink({"event": "human_review_required", "rejected_chunks": len(rejected)})
         return result
     prompt = build_rag_prompt(release_path).invoke({"question": question, "context": build_context(documents)})
     model_started = perf_counter()
@@ -56,10 +73,11 @@ def _answer_question(index, model, question, k, event_sink, trace_id, release_pa
             "chunk_ids": [doc.metadata["chunk_id"] for doc in documents],
             "retrieval_seconds": retrieval_seconds, "generation_seconds": model_seconds,
             "total_seconds": perf_counter() - started,
-            "usage": response.usage_metadata, "trace_id": trace_id, "rejected_chunks": rejected}
+            "usage": response.usage_metadata, "trace_id": trace_id, "rejected_chunks": len(rejected)}
     usage = response.usage_metadata or {}
-    event_sink({"trace_id": trace_id, "event": "completed", "rejected_chunks": rejected,
+    event_sink({"event": "completed", "rejected_chunks": len(rejected),
                 "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
+                "total_tokens": usage.get("total_tokens"),
                 "total_seconds": result["total_seconds"]})
     return result
 

@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **105 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **112 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -744,7 +744,7 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **105 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **112 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el
@@ -778,13 +778,15 @@ La [decisión documentada](docs/personalization_decision.md) compara RAG,
 fine-tuning completo, PEFT y soft-prompting para Examia, considerando datos,
 infraestructura y tiempo. Propone mantener RAG con fuentes revisadas y reglas
 financieras explícitas; es una decisión provisional y no demuestra viabilidad
-en producción. No se inventaron costos ni se entrenó un modelo.
+en producción. El método de cinco preguntas conserva cuatro respuestas como
+desconocidas y explora escenarios sin convertirlos en hechos. No se inventaron
+costos ni se entrenó un modelo.
 
 ## Bloque 31 — Observabilidad y filtro de contexto
 
 El flujo RAG incorpora identificadores por consulta, eventos estructurados y
-un filtro heurístico sobre el contexto recuperado. Si todos los fragmentos se
-rechazan, solicita revisión humana sin consultar al modelo. El filtro no
+un filtro heurístico sobre el contexto recuperado. Si algún fragmento resulta
+sospechoso o no hay contexto, solicita revisión humana sin consultar al modelo. El filtro no
 detecta todas las inyecciones y puede tener falsos positivos.
 
 Los eventos omiten preguntas, respuestas y contenido; el destino del registro
@@ -794,10 +796,11 @@ embeddings y el costo total de RAG siguen sin medirse.
 
 ## Bloque 32 — Riesgos y versiones de prompts
 
-La [matriz de riesgos](docs/ai_risk_matrix.md) relaciona riesgos, controles
-actuales y brechas del prototipo. El [registro de prompts](docs/prompt_versioning.md)
-conserva dos versiones con huellas SHA-256 y una demostración de pausa para
-revisión humana mediante LangGraph.
+La [matriz de riesgos](docs/ai_risk_matrix.md) relaciona riesgos, puntajes
+provisionales, sensibilidad, controles y brechas del prototipo. El
+[registro de prompts](docs/prompt_versioning.md) conserva dos versiones con
+huellas SHA-256, metadatos, comparación de textos y una demostración de pausa
+para revisión humana mediante LangGraph.
 
 La demostración solicita una decisión en la terminal y puede crear una
 selección local de versión. El flujo RAG exige una selección válida antes de

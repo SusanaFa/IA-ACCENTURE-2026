@@ -2,9 +2,10 @@
 
 ## Estado actual — 2026-12-17
 
-- Bloque 32: siete riesgos documentados, dos versiones de prompt con huella y revisión interactiva local. El flujo RAG exige una selección local verificada, pero el archivo puede fabricarse y no autentica a quien aprueba. Falta una puerta segura con identidad y auditoría para un eventual despliegue real, que todavía no existe en Examia.
-- Bloque 31: trazabilidad y filtro heurístico implementados con pruebas locales; limitaciones y consulta parcial de la consigna registradas en `docs/rag_observability.md`.
-- Bloque 30: decisión provisional de personalización documentada; faltan datos para responder de manera fundada algunos criterios cuantitativos de la actividad.
+- Contraste oficial de las nueve páginas 30–32 completado: `docs/course_review_30_32.md` detalla requisitos, brechas originales y mejoras posteriores. Siguen pendientes las respuestas con evidencia del bloque 30, revisión de los puntajes de riesgo y controles de producción que el prototipo no tiene.
+- Bloque 32: siete riesgos con puntuaciones y sensibilidad provisionales, dos versiones de prompt con huella y comparación, y revisión interactiva local. El archivo de selección puede fabricarse y no autentica a quien aprueba; falta una puerta segura con identidad y auditoría para un eventual despliegue real.
+- Bloque 31: trazabilidad con `contextvars`, conteos y motivos de descarte, y filtro heurístico con pausa ante sospecha; pruebas locales y limitaciones en `docs/rag_observability.md`.
+- Bloque 30: método del curso implementado y escenarios posibles documentados. La decisión es provisional: faltan cuatro respuestas respaldadas por evidencia para calcular el resultado propio y la sensibilidad del caso.
 - Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
 - Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.
 - Bloques 24, 26 y 27: índice Chroma, recuperación y evaluación implementados. La corrida real con el corpus corregido cubre ocho consultas; una salvaguarda limitada se aplicó al caso de liberación. Las respuestas siguen sujetas a revisión humana.
