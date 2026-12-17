@@ -463,3 +463,50 @@ respuestas ya guardadas. Ese incidente no fue un HTTP 429.
 La revisión identifica limitaciones tanto de la métrica como del
 contexto proporcionado en las preguntas. Los puntajes no autorizan
 operaciones financieras ni sustituyen la revisión humana.
+
+## Bloque 18 — Cadena de revisión con LangChain
+
+Se implementó una cadena de tres llamadas dependientes:
+extracción de hallazgos, propuesta de mejoras y resumen final.
+
+Utiliza tres PromptTemplate, StrOutputParser y adaptadores
+RunnableLambda conectados mediante el operador `|`.
+
+La entrada es `docs/manual_review.md`. El modelo se recibe
+como parámetro para permitir pruebas con un modelo simulado.
+
+### Archivos
+
+- [Cadena](src/review_chain.py)
+- [Script de ejecución](src/review_chain_trial.py)
+- [Prueba con modelo simulado](tests/test_review_chain.py)
+- [Revisión de resultados y limitaciones](docs/review_chain_observations.md)
+
+### Ejecución
+
+Requiere GEMINI_API_KEY en `.env`.
+Desde la raíz del proyecto:
+
+```bash
+python -m src.review_chain_trial
+```
+
+La ejecución consulta Gemini y guarda la entrada, las salidas
+intermedias y el resultado final en `docs/evidencias/`.
+Si falla una etapa, conserva las respuestas ya registradas.
+
+### Evidencias
+
+- [Primera corrida](docs/evidencias/review_chain_results_20261217_031523_989739.json)
+- [Segunda corrida](docs/evidencias/review_chain_results_20261217_032210_319716.json)
+
+Se ajustaron las plantillas tras revisar la primera corrida.
+La segunda conservó mejor los casos y corrigió la interpretación
+del rol esperado, pero todavía perdió precisión en algunas reservas.
+
+La prueba simulada comprueba tres llamadas, transmisión entre
+etapas y salida textual; no garantiza fidelidad semántica.
+Los resultados requieren revisión humana.
+
+Este conector utiliza sus propios reintentos y no registra
+costos en el acumulador del cliente REST del proyecto.
