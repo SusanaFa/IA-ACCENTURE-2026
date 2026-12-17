@@ -40,8 +40,15 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Estimación parcial del costo por tokens de entrada y salida, con registro opcional y acumulado por sesión.
 - Registro único de costo después del envío exitoso, fuera del mecanismo de reintento.
 - Ensayo de diez consultas reales consecutivas, sin observar un HTTP 429.
-- Suite de 18 pruebas automatizadas con mocks, sin llamadas reales a la API ni pausas reales.
+- Pruebas automatizadas con simulaciones para el cliente y los componentes posteriores.
 - Comparación de modelos y decisión de arquitectura documentada.
+- Agente de consulta con dos herramientas, pasos intermedios y memoria temporal por sesión (bloques 21 y 22).
+- Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
+- Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
+
+La última suite local registrada tuvo **89 pruebas aprobadas**. Las pruebas
+del agente usan modelos simulados; también se conserva una ejecución real
+con Gemini y datos ficticios, descrita más abajo.
 
 La lectura de reportes, la conciliación automática y el cálculo de cobros
 y pagos todavía no están implementados.
@@ -71,9 +78,10 @@ La aprobación de cobros y pagos corresponderá a una persona.
 - Una clave propia de Gemini API con acceso y cuota para
   `gemini-3.1-flash-lite`.
 
-Las dependencias también se instalaron sin conflictos en una comprobación
-adicional con Python 3.12 en Linux. Esa comprobación no sustituye el ensayo
-completo de instalación y ejecución en Windows.
+Una versión anterior de las dependencias se comprobó con Python 3.12 en
+Linux y en una instalación limpia de Windows. Esas comprobaciones preceden
+la incorporación del agente y no verifican la instalación limpia de los
+requisitos actuales. En el entorno existente, `pip check` no detectó conflictos.
 
 Las instrucciones siguientes corresponden a Windows con Git Bash.
 
@@ -247,6 +255,15 @@ del cargo efectivo del proveedor.
 | `src/rate_limit_trial.py`          | Ensayo acotado de diez consultas reales con costo estimado.        |
 | `tests/test_gemini_client.py`      | Pruebas de clasificación HTTP, costos e interfaz pública.          |
 | `tests/test_retry_client.py`       | Pruebas de recuperación, pausas y agotamiento de intentos.         |
+| `src/exam_tools.py`                | Consulta de reglas y límites de un período mensual.                |
+| `src/exam_classic_agent.py`        | Agente con herramientas, pasos intermedios y memoria por sesión.    |
+| `src/exam_classic_trial.py`        | Ensayo del agente con Gemini y trazas de datos ficticios.          |
+| `src/approval_simulation.py`       | Ejercicio aislado de aprobación, sin acciones reales.              |
+| `src/rag_corpus.py`                | Carga y fragmentación de documentos de práctica.                  |
+| `src/rag_prompt.py`                | Contexto y prompt para fragmentos con fuentes.                     |
+| `docs/rag_corpus/`                 | Cinco documentos de práctica para el futuro índice.              |
+| `docs/agent_autonomy.md`           | Riesgos, revisión humana y límites del agente.                    |
+| `docs/work_plan.md`, `docs/work_log.md` | Plan, avances y evidencias del trabajo.                       |
 
 ## Ejecución del ensayo de consultas consecutivas
 
@@ -306,7 +323,8 @@ Evidencias:
 - [Python y dependencias](docs/evidencias/gate1-dependencies-check.png)
 
 El ensayo se realizó en una carpeta y un entorno virtual nuevos del mismo
-computador; no equivale a una prueba en otro equipo.
+computador; no equivale a una prueba en otro equipo ni valida las
+dependencias agregadas después de esa fecha.
 
 ## Ensayo de consultas consecutivas — M2
 
@@ -600,3 +618,113 @@ Suite completa observada: 62 pruebas aprobadas.
 
 No se provocaron errores reales de Gemini ni se verificó
 recuperación ante un HTTP 429 real.
+
+## Bloques 21 y 22 — Agente, herramientas y memoria
+
+El [agente clásico](src/exam_classic_agent.py) utiliza `AgentExecutor`,
+expone los pasos intermedios y recibe el modelo como parámetro. Dispone de
+dos [herramientas](src/exam_tools.py): `get_exam_rule` consulta reglas
+confirmadas o pendientes; `get_monthly_period` calcula los límites de un
+mes con parámetros estructurados. Ninguna autoriza o ejecuta pagos o cobros.
+
+La memoria mantiene las conversaciones separadas por identificador de
+sesión y se pierde al terminar el proceso. Las clases de memoria empleadas
+para seguir el ejemplo del curso generan advertencias de obsolescencia en
+la versión instalada de LangChain.
+
+Una [ejecución real con Gemini y datos ficticios](docs/evidencias/ensayo_gemini_2.jsonl)
+mostró una llamada a cada herramienta, continuidad entre dos turnos y
+ausencia del dato de una sesión en otra. Es una sola ejecución y no
+garantiza el comportamiento general. Se conserva también el archivo vacío
+del primer intento, que falló antes de completar el ensayo.
+
+La demostración local con respuestas programadas no consume API:
+
+```bash
+python -m src.exam_agent_demo
+```
+
+El [ensayo clásico](src/exam_classic_trial.py) sí realiza consultas reales,
+puede generar cargos y necesita la credencial configurada en el entorno;
+este script no carga `.env`. Usa exclusivamente datos ficticios. El archivo
+JSONL indicado debe ser nuevo: no se sobrescriben evidencias existentes.
+Si la ejecución falla, puede quedar un archivo vacío.
+
+```bash
+python -m src.exam_classic_trial --model gemini-3.1-flash-lite --trace-file docs/evidencias/ensayo_nuevo.jsonl
+```
+
+## Bloque 23 — Límites de autonomía y trazas
+
+El [documento de autonomía](docs/agent_autonomy.md) clasifica las dos
+herramientas de consulta, describe la revisión de trazas y propone pasos
+ante un comportamiento inesperado. Las respuestas requieren revisión humana.
+
+`src/approval_simulation.py` es un ejercicio separado de aprobación y rechazo
+en memoria. No está conectado al agente, no autentica a la persona que
+decide y no protege operaciones reales. Las trazas conservadas son ejemplos
+de aprendizaje, no un sistema de auditoría de producción.
+
+## Bloques 24–26 — Avance de RAG
+
+Se creó un [corpus de cinco documentos de práctica](docs/rag_corpus/) basado
+en las reglas y límites conocidos de Examia. `src/rag_corpus.py` los carga y
+divide en fragmentos con información de fuente; `src/rag_prompt.py` prepara
+un contexto y un prompt que solicita citar las fuentes recibidas.
+
+El prototipo puede crear y reabrir un índice Chroma mediante `src/rag_index.py`
+y usa `src/rag_pipeline.py` para recuperar fragmentos y preparar una respuesta
+con fuentes. Se comprobó la persistencia tanto con embeddings simulados como
+en un ensayo real con Gemini y el corpus de práctica.
+
+## Bloques 27 y 28 — Evaluación y medición RAG
+
+`src/rag_evaluation.py` calcula precisión y recall por identificador único de
+fragmento, a partir de etiquetas definidas previamente. `src/rag_trial.py`
+contiene ocho preguntas de práctica, registra resultados por caso y mide el
+tiempo de indexación, recuperación y generación. La recuperación incluye el
+tiempo de embedding de la consulta. Las métricas miden recuperación frente
+a esas etiquetas; no verifican por sí solas la respuesta o sus citas.
+
+El ensayo real necesita credencial en el entorno y consume API. Crea un
+directorio de índice y un archivo de resultados nuevos; si falla, conserva los
+resultados parciales. El registro declara desconocido el costo total cuando
+faltan tarifas o conteos de embeddings; los tiempos simulados no representan
+la latencia real. Revisar manualmente los resultados y las citas.
+
+```bash
+python -m src.rag_trial --embedding-model gemini-embedding-001 --model gemini-3.1-flash-lite --index-dir docs/evidencias/rag_index_01 --output docs/evidencias/rag_trial_01.jsonl
+```
+
+La [primera ejecución real](docs/evidencias/rag_trial_01.jsonl) obtuvo una
+precisión media de 0,375 y un recall medio de 1,0 en ocho preguntas, con
+`k=3` y las etiquetas previamente definidas. El tiempo total medio por
+consulta fue 4,91 segundos y la indexación tardó 1,54 segundos. Son resultados
+de una corrida pequeña y dependen de esas etiquetas; no prueban calidad general.
+
+En el caso «¿Hay que esperar la liberación?», la primera respuesta atribuyó
+la espera a la firma, una condición no confirmada. Tras ajustar el prompt,
+una [segunda ejecución del caso](docs/evidencias/rag_trial_caso_02.jsonl)
+volvió a relacionar la liberación con cumplir el requisito de firma de forma
+ambigua. **El error sigue pendiente:** recuperar y citar la fuente correcta no
+garantiza interpretarla correctamente. No usar estas respuestas para decisiones
+financieras. El costo total no se pudo calcular porque no se registraron los
+tokens de embeddings ni se proporcionaron tarifas.
+
+La réplica guiada del bloque 25 aún no se ha ejecutado; la actividad indica
+que no se entregue ni se commitee. La consulta completa de algunas actividades
+de Skillnest y la instalación limpia de los requisitos actuales siguen pendientes.
+
+## Suite actual y registro de trabajo
+
+Desde la raíz del proyecto, con el entorno virtual activo:
+
+```bash
+python -m pytest tests -q -p no:cacheprovider
+```
+
+Último resultado registrado: **89 pruebas aprobadas y siete advertencias de
+obsolescencia**. Las pruebas de la suite son locales y simuladas; no
+sustituyen la revisión de la ejecución real ni una aprobación académica.
+Los antecedentes y tareas pendientes se detallan en el
+[plan](docs/work_plan.md) y el [registro de trabajo](docs/work_log.md).

@@ -27,4 +27,7 @@ def split_corpus(documents: list[Document], *, chunk_size: int = 400, chunk_over
         raise ValueError("El tamaño y el solapamiento de fragmentos no son válidos")
     splitter = RecursiveCharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap,
                                                add_start_index=True)
-    return splitter.split_documents(documents)
+    chunks = splitter.split_documents(documents)
+    for chunk in chunks:
+        chunk.metadata["chunk_id"] = f"{chunk.metadata['source']}:{chunk.metadata['start_index']}"
+    return chunks

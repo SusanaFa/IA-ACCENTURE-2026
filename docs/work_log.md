@@ -1,5 +1,29 @@
 # Registro de trabajo
 
+## 2026-12-17 — Ejecución real RAG y error persistente
+
+- La usuaria ejecutó el ensayo autorizado con `gemini-embedding-001` y `gemini-3.1-flash-lite`. La evidencia `docs/evidencias/rag_trial_01.jsonl` contiene indexación y ocho casos; media de precisión por fragmento 0,375, recall 1,0, tiempo de indexación 1,54 s y tiempo total medio por consulta 4,91 s. Etiquetas y corpus son pequeños; las métricas no garantizan respuestas correctas. No se registraron tokens de embeddings ni tarifas, por lo que el costo total es desconocido.
+- Revisión humana: en «¿Hay que esperar la liberación?» el modelo sostuvo que no hacía falta esperar para firmar, una relación no confirmada. Se ajustó el prompt para aclarar la regla y se repitió el caso reutilizando el índice. La evidencia `rag_trial_caso_02.jsonl` aún vincula de manera ambigua la liberación con cumplir el requisito de firma. Error persistente; no se considera corregido ni se alteraron las evidencias.
+- La suite posterior al ajuste tuvo 89 pruebas aprobadas y siete advertencias. Falta resolver y volver a evaluar el caso, ejecutar la réplica guiada del bloque 25, contrastar criterios restantes y verificar instalación limpia. No se declara cerrado el conjunto de bloques.
+
+## 2026-12-17 — Verificación adicional para cerrar RAG
+
+- Nueva ejecución local: 89 pruebas aprobadas y siete advertencias de obsolescencia. El ensayo real RAG aún no estaba disponible al comprobar la carpeta de evidencias; se pidió a la usuaria ejecutarlo desde su terminal configurada.
+- La página del bloque 25 indica que la réplica guiada usa un corpus de ejemplo y no debe entregarse ni commitearse. La réplica todavía no se ha ejecutado y el índice del proyecto no la reemplaza.
+- El ensayo permite ahora introducir opcionalmente tarifas de entrada y salida para estimar únicamente el costo de generación. Sin conteos de embeddings, el costo total sigue siendo desconocido. No se consultaron tarifas ni se atribuyeron costos reales.
+
+## 2026-12-17 — Desarrollo RAG para bloques 24–28
+
+- La usuaria autorizó avanzar hasta el bloque 28, incluidas las dependencias y verificaciones de esas unidades. Se instalaron y declararon `langchain-chroma==1.2.0`, `chromadb==1.5.9` y `langchain-text-splitters==1.2.0`. La instalación actualizó dependencias transitivas, entre ellas Pydantic. `pip check` no detectó conflictos; falta validar instalación limpia.
+- Se implementó creación y reapertura de Chroma sin reemplazar índices existentes, identificadores de fragmentos, recuperación con fuentes y prompt, métricas de precisión y recall, medición de tiempos y un ensayo con ocho preguntas etiquetadas antes de la recuperación. El costo total permanece desconocido sin datos y tarifas suficientes. La evaluación es por fragmento y no mide corrección de respuesta ni citas.
+- Verificación local: 89 pruebas aprobadas y siete advertencias de obsolescencia; la persistencia de Chroma se comprobó con embeddings simulados y rutas temporales. Una prueba verifica que las etiquetas correspondan a fragmentos existentes. No se ha ejecutado todavía el ensayo RAG real. La credencial no está en el entorno del asistente; se solicitó a la usuaria ejecutar el ensayo desde su terminal configurada, sin compartir la clave.
+- El conector de Skillnest falló intermitentemente al obtener contenido completo. Se revisaron partes visibles: bloque 27 solicita entre ocho y quince preguntas con identificadores etiquetados y bloque 28 solicita métricas reales de tiempo y tokens del flujo completo. No se afirma cumplimiento completo hasta revisar los resultados y las consignas restantes.
+
+## 2026-12-17 — Actualización del README
+
+- Se actualizó `README.md` para describir el agente y su ensayo real, memoria, límites de autonomía y avance parcial de RAG. También se aclaró que la instalación limpia histórica no cubre las dependencias actuales y que la suite más reciente registrada tuvo 85 pruebas aprobadas.
+- Revisión documental contra código, evidencia y registro de trabajo. No se ejecutaron nuevas pruebas ni llamadas a API para esta edición.
+
 ## 2026-12-17 — Inicio de RAG, bloques 24–26
 
 - Se consultaron parcialmente las actividades de Skillnest: el bloque 24 solicita al menos cinco documentos, embeddings y persistencia en Chroma; el 26 solicita recuperación semántica real y un prompt con fuentes. La actividad 25 aún requiere revisión completa. Al abrir páginas Skillnest puede marcar su visualización; no se enviaron entregas.
