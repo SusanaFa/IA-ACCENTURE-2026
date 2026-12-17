@@ -790,3 +790,15 @@ Los eventos omiten preguntas, respuestas y contenido; el destino del registro
 debe configurarse explícitamente. Véanse [implementación y límites](docs/rag_observability.md)
 y las [pruebas locales](tests/test_rag_observability.py). Los tokens de
 embeddings y el costo total de RAG siguen sin medirse.
+
+## Bloque 32 — Riesgos y versiones de prompts
+
+La [matriz de riesgos](docs/ai_risk_matrix.md) relaciona riesgos, controles
+actuales y brechas del prototipo. El [registro de prompts](docs/prompt_versioning.md)
+conserva dos versiones con huellas SHA-256 y una demostración de pausa para
+revisión humana mediante LangGraph.
+
+La demostración solicita una decisión en la terminal, pero no activa ni
+despliega versiones, no autentica a la persona y no ofrece una auditoría
+persistente. Su integración como control obligatorio de un despliegue real
+queda pendiente. Las pruebas de aprobación y rechazo son locales y simuladas.

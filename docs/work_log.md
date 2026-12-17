@@ -1,5 +1,11 @@
 # Registro de trabajo
 
+## 2026-12-17 — Bloque 32: matriz y revisión de versiones
+
+- La parte visible de la actividad pide al menos dos versiones del prompt, un punto de supervisión humana para desplegar una versión y una matriz con al menos cinco riesgos. Se documentaron siete riesgos, sus controles y brechas; se registraron las versiones anterior y actual del prompt real con huellas SHA-256.
+- Se creó un grafo local con `interrupt` y una demostración interactiva de aprobación o rechazo. Las pruebas simulan decisiones y confirman que el grafo se detiene hasta recibirlas. Limitación importante: no se activa ni despliega ninguna versión, ni se autentica la decisión o persiste una auditoría; por tanto el punto de supervisión de un despliegue real no está implementado. La consigna completa aún no pudo obtenerse mediante el conector.
+- `langgraph==1.3.1` ya estaba instalado y se declaró explícitamente como dependencia directa. `pip check` no detectó conflictos. No hubo API ni datos reales; falta verificar instalación limpia posterior a esta declaración.
+
 ## 2026-12-17 — Bloque 31: trazabilidad y filtro de contexto
 
 - Se consultó la parte visible de la actividad: registro estructurado con `trace_id`, consumo y filtro de inyección sobre el contexto antes del prompt. Se implementaron eventos sin contenido de usuario, registro de tokens de generación cuando están disponibles y filtro heurístico con rechazo de contexto sospechoso.
