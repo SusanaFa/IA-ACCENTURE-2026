@@ -19,7 +19,7 @@ def answer_question(index, model, question: str, *, k: int = 3):
     guard_applied = False
     # Para consultas sobre liberación, expresa solo la regla confirmada.
     if "liberaci" in question.lower():
-        if any(doc.metadata["source"] == "02_firma.txt" for doc in documents):
+        if any(doc.metadata.get("chunk_id") == "02_firma.txt:0" for doc in documents):
             answer = ("La firma del examen es requisito para cobrar al centro y pagar al médico; "
                       "para esos fines no es necesario esperar la liberación. La fuente no define "
                       "el orden entre firma y liberación. [02_firma.txt]")

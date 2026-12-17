@@ -1,5 +1,15 @@
 # Plan de trabajo: bloques 21–23
 
+## Estado actual — 2026-12-17
+
+- Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.
+- Bloques 24, 26 y 27: índice Chroma, recuperación y evaluación implementados. La corrida real con el corpus corregido cubre ocho consultas; una salvaguarda limitada se aplicó al caso de liberación. Las respuestas siguen sujetas a revisión humana.
+- Bloque 25: réplica guiada ejecutada en una carpeta temporal con embeddings reales y cinco elementos recuperados al reabrir el índice. El ejercicio no se entrega ni se commitea, según la actividad.
+- Bloque 28: tiempos y tokens de generación registrados, y costo de generación estimado de manera parcial. No se registraron tokens de embeddings y el costo total permanece desconocido. La instalación limpia de las dependencias actuales está pendiente.
+- La evidencia, los cambios más recientes y la revisión de costos aún no tienen commit; los índices Chroma locales y la réplica de práctica no deben añadirse al repositorio.
+
+Las secciones siguientes conservan el plan y las decisiones en orden histórico; cuando difieran de este resumen, prevalece el estado actual y el registro de trabajo.
+
 Plan inicialmente aprobado por la usuaria. La revisión parcial de las páginas oficiales de Skillnest identificó ajustes, resumidos al final. Aún falta revisar su contenido completo antes de afirmar cumplimiento académico.
 
 ## Bloque 21: agente y herramientas
@@ -59,4 +69,10 @@ Actualización: Chroma y el divisor se instalaron y declararon; hay índice pers
 
 Consulta adicional de la actividad 25: la réplica utiliza un corpus de ejemplo del curso y la página indica que no se entrega ni se commitea. El corpus propio de Examia no sustituye esa réplica. Aún debe ejecutarse y comprobarse la réplica guiada según la lección.
 
+Actualización del bloque 25: la usuaria ejecutó la réplica en una carpeta temporal separada. Su salida informó cinco fragmentos, 490 caracteres, ninguno vacío ni duplicado, y cinco elementos al reabrir el índice con embeddings reales, tal como indica la actividad. No se incluye el ejercicio en Git. La descripción anterior corresponde al estado previo a esa ejecución.
+
 Una ejecución real de ocho casos quedó registrada en `docs/evidencias/rag_trial_01.jsonl`; el recall etiquetado fue 1,0 y la precisión media 0,375, pero una respuesta interpretó incorrectamente la relación entre firma y liberación. Tras ajustar el prompt, la repetición `rag_trial_caso_02.jsonl` aún es ambigua. Ambos resultados se conservan; queda pendiente resolver el error y verificar de nuevo con Gemini. El costo total no se conoce por falta de conteos de embeddings y tarifas.
+
+Actualización: se corrigió la fuente ambigua y se repitieron los ocho casos con un índice nuevo; véase `docs/evidencias/rag_trial_02.jsonl`. En el caso de liberación tanto la respuesta original como la mostrada describieron correctamente la regla observada; para la mostrada se aplicó una salvaguarda textual limitada. El resultado no garantiza que otras formulaciones o futuras respuestas sean correctas. La réplica guiada del bloque 25 y la estimación completa de costos siguen pendientes.
+
+Se revisó el costo de `rag_trial_02.jsonl`: `docs/rag_cost_review.md` calcula una estimación parcial de generación con tarifas publicadas; falta contabilizar embeddings y confirmar las tarifas aplicables antes de estimar el costo total. El párrafo anterior sobre la réplica corresponde al estado previo a su ejecución documentada más arriba.

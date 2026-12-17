@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **90 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **91 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -706,17 +706,33 @@ En el caso «¿Hay que esperar la liberación?», la primera respuesta atribuyó
 la espera a la firma, una condición no confirmada. Tras ajustar el prompt,
 una [segunda ejecución del caso](docs/evidencias/rag_trial_caso_02.jsonl)
 volvió a relacionar la liberación con cumplir el requisito de firma de forma
-ambigua. Se añadió una salvaguarda local para preguntas que contienen
+ambigua. Además se corrigió una frase ambigua en el propio corpus: la regla
+se refiere a no esperar la liberación para cobrar o pagar, sin definir el
+orden de firma y liberación. Un índice nuevo guarda una huella del corpus y
+el ensayo rechaza los índices desactualizados. Se añadió una salvaguarda local para preguntas que contienen
 «liberaci»: muestra la regla confirmada si recupera la fuente y, si no,
 solicita revisión humana. Guarda la respuesta original en `model_answer`.
-La regla es limitada y su verificación con Gemini está pendiente; recuperar
-y citar la fuente correcta no garantiza interpretarla correctamente. No usar
+La regla es limitada. En una [nueva ejecución real](docs/evidencias/rag_trial_02.jsonl)
+con el corpus corregido, tanto la respuesta original como la mostrada expresaron
+correctamente la condición de cobro y pago; la salvaguarda se aplicó a la
+respuesta mostrada. Recuperar y citar la fuente correcta no garantiza interpretarla correctamente. No usar
 estas respuestas para decisiones financieras. El costo total no se pudo calcular porque no se registraron los
 tokens de embeddings ni se proporcionaron tarifas.
 
-La réplica guiada del bloque 25 aún no se ha ejecutado; la actividad indica
-que no se entregue ni se commitee. La consulta completa de algunas actividades
-de Skillnest y la instalación limpia de los requisitos actuales siguen pendientes.
+La [revisión de costo y latencia](docs/rag_cost_review.md) estima por separado
+el costo de generación de las ocho respuestas a partir de los tokens registrados
+y tarifas publicadas; el costo total, incluidos embeddings, sigue sin determinarse.
+
+La segunda ejecución de ocho preguntas registró precisión media de 0,375,
+recall medio de 1,0 y tiempo total medio de 1,63 segundos por consulta. El
+cambio en el corpus también modificó su fragmentación, lo que limita la
+comparación directa con la primera corrida.
+
+La réplica guiada del bloque 25 se ejecutó fuera del repositorio con embeddings
+reales: la salida compartida informó cinco fragmentos y cinco elementos al
+reabrir el índice, como espera la actividad. El ejercicio no se entrega ni se
+commitea. La consulta completa de algunas actividades de Skillnest y la
+instalación limpia de los requisitos actuales siguen pendientes.
 
 ## Suite actual y registro de trabajo
 
@@ -726,7 +742,7 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **90 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **91 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el

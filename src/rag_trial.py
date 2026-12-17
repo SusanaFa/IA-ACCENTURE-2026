@@ -52,7 +52,7 @@ def main():
                                      "embedding_model": args.embedding_model,
                                      "embedding_tokens": None}, ensure_ascii=False) + "\n")
             output.flush()
-        index = open_index(args.index_dir, embeddings)
+        index = open_index(args.index_dir, embeddings, corpus_dir=Path("docs/rag_corpus"))
         model = ChatGoogleGenerativeAI(model=args.model)
         cases = [CASES[args.case - 1]] if args.case else CASES
         for question, relevant in cases:

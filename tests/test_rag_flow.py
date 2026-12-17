@@ -30,10 +30,13 @@ def test_index_persists_and_reopens_without_overwriting(tmp_path):
     (corpus / "firma.txt").write_text("La firma es necesaria.", encoding="utf-8")
     index_path = tmp_path / "index"
     create_index(corpus, index_path, FakeEmbeddings())
-    reopened = open_index(index_path, FakeEmbeddings())
+    reopened = open_index(index_path, FakeEmbeddings(), corpus_dir=corpus)
     assert reopened.similarity_search("firma", k=1)[0].metadata["source"] == "firma.txt"
     with pytest.raises(FileExistsError):
         create_index(corpus, index_path, FakeEmbeddings())
+    (corpus / "firma.txt").write_text("La fuente ha cambiado.", encoding="utf-8")
+    with pytest.raises(ValueError, match="no coincide"):
+        open_index(index_path, FakeEmbeddings(), corpus_dir=corpus)
 
 
 def test_pipeline_measures_and_estimates_without_guessing_cost(tmp_path):
@@ -58,6 +61,17 @@ def test_release_guard_preserves_model_answer_and_states_confirmed_rule(tmp_path
     assert result["model_answer"] == "Respuesta simulada [02_firma.txt]"
     assert "orden entre firma y liberación" in result["answer"]
     assert "cobrar al centro y pagar al médico" in result["answer"]
+
+
+def test_release_guard_requests_review_when_rule_is_not_retrieved(tmp_path):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "otra.txt").write_text("Información no relacionada.", encoding="utf-8")
+    index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
+    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberacion?", k=1)
+    assert result["guard_applied"] is True
+    assert "revisión humana" in result["answer"]
+    assert "Respuesta simulada" in result["model_answer"]
 
 
 def test_metrics_count_unique_sources_and_require_relevance():

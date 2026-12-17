@@ -1,5 +1,33 @@
 # Registro de trabajo
 
+## 2026-12-17 — Revisión documental antes del cierre
+
+- Se contrastaron el README, el registro, el plan y la evidencia real. Se añadió al comienzo de `docs/work_plan.md` un estado actual para distinguirlo de las decisiones históricas. La réplica del bloque 25 está ejecutada, el costo total de RAG permanece desconocido y la instalación limpia de las dependencias actuales está pendiente.
+- El índice Chroma de práctica y la réplica no se incluirán en el commit. La salida de `git diff --check` no mostró errores de espacios; no se modificó el código ni se ejecutaron nuevas pruebas durante esta revisión documental.
+
+## 2026-12-17 — Revisión de costo del ensayo RAG
+
+- Se revisó la evidencia `rag_trial_02.jsonl`: ocho consultas registraron 2.941 tokens de entrada y 649 de salida en generación. Con tarifas de pago estándar publicadas de USD 0,25 y USD 1,50 por millón respectivamente, la estimación parcial es USD 0,00170875. No acredita la modalidad de facturación ni el cargo efectivo.
+- `docs/rag_cost_review.md` documenta fuente, fórmula, tiempos y límites. Los tokens de embeddings no se registraron; no se puede reconstruir el costo total, ni se asumió cero. No hubo nuevas llamadas a Gemini ni se modificaron las evidencias.
+
+## 2026-12-17 — Réplica guiada del bloque 25
+
+- Se consultó la actividad completa: solicita cinco textos ficticios de una tienda, fragmentación de tamaño 150 y solapamiento 20, indexación con embeddings reales y reapertura de Chroma. Indica expresamente que el ejercicio no se entrega ni se commitea.
+- Se preparó la réplica en una carpeta temporal fuera del repositorio. Comprobación local sin API: cinco fragmentos, ninguno vacío, sin duplicados y 490 caracteres tanto en los fragmentos como en el corpus, coincidiendo con la actividad. La réplica usa una variable de entorno y no lee archivos de credenciales.
+- La usuaria ejecutó la fase real desde su terminal y compartió la salida: cinco fragmentos, 490 caracteres y cinco elementos tras reabrir el índice Chroma. Coincide con los resultados esperados en la actividad. El índice de práctica está separado del índice de Examia y la réplica no se incluirá en commits. La evidencia de esta ejecución es la salida compartida en la conversación; no se generó un registro dentro del repositorio.
+
+## 2026-12-17 — Ensayo real con corpus corregido
+
+- La usuaria ejecutó `src.rag_trial` con un índice nuevo y los ocho casos; evidencia: `docs/evidencias/rag_trial_02.jsonl`. Se revisaron las respuestas y fuentes. En el caso de liberación, tanto la respuesta original del modelo como la respuesta mostrada distinguen la regla de cobro y pago del orden entre firma y liberación. En el resultado mostrado se aplicó la salvaguarda explícita (`guard_applied=true`).
+- Con las etiquetas actuales y `k=3`, precisión media 0,375 y recall medio 1,0; tiempo de indexación 2,04 s y tiempo total medio por consulta 1,63 s. El corpus corregido cambió la fragmentación, por lo que la comparación con la corrida anterior tiene esa limitación. Las métricas corresponden a ocho preguntas, no a una garantía general de corrección.
+- No se registraron tokens de embeddings ni tarifas; el costo total sigue siendo desconocido. La salvaguarda solo cubre coincidencias textuales de «liberaci» y las respuestas siguen requiriendo revisión humana. La réplica guiada del bloque 25, la revisión académica y la instalación limpia siguen pendientes.
+
+## 2026-12-17 — Corrección de la fuente ambigua
+
+- Se identificó que el propio corpus decía que no era necesario esperar la liberación «para cumplir este requisito», lo que podía asociar la liberación con la firma. Se corrigió `02_firma.txt` para aclarar que no es necesario esperar la liberación para cobrar al centro o pagar al médico, y que no hay una regla confirmada sobre el orden de firma y liberación.
+- Un índice nuevo incorpora una huella del corpus y del esquema de fragmentación; el ensayo rechaza índices antiguos o que ya no correspondan al contenido actual. No se borró ni modificó el índice anterior. La salvaguarda exige recuperar el fragmento concreto que contiene la regla, no cualquier fragmento del mismo archivo.
+- Suite local: 91 pruebas aprobadas y siete advertencias, incluidas comprobaciones de índice desactualizado y ausencia del fragmento pertinente. La prueba real con un índice nuevo quedó solicitada. Las dos respuestas anteriores se conservan como evidencia del error y no prueban el comportamiento del corpus corregido.
+
 ## 2026-12-17 — Salvaguarda para consultas de liberación
 
 - Tras el error persistente en dos respuestas reales, se incorporó una regla explícita para preguntas que contengan «liberaci»: si se recupera `02_firma.txt`, la respuesta mostrada explica la condición confirmada para cobro y pago y aclara que la fuente no define el orden de firma y liberación; si no se recupera, pide revisión humana. La traza conserva `model_answer` y `guard_applied` para no ocultar la respuesta original.
