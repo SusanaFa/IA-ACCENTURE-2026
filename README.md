@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **101 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **104 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -743,7 +743,7 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **101 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **104 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el
@@ -798,7 +798,9 @@ actuales y brechas del prototipo. El [registro de prompts](docs/prompt_versionin
 conserva dos versiones con huellas SHA-256 y una demostración de pausa para
 revisión humana mediante LangGraph.
 
-La demostración solicita una decisión en la terminal, pero no activa ni
-despliega versiones, no autentica a la persona y no ofrece una auditoría
-persistente. Su integración como control obligatorio de un despliegue real
-queda pendiente. Las pruebas de aprobación y rechazo son locales y simuladas.
+La demostración solicita una decisión en la terminal y puede crear una
+selección local de versión aprobada, que el flujo puede usar explícitamente.
+No controla un despliegue real, no autentica a la persona y no ofrece una
+auditoría persistente. El flujo predeterminado puede ejecutarse sin esa
+selección, por lo que el control obligatorio queda pendiente. Las pruebas de
+aprobación y rechazo son locales y simuladas.

@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-17 — Selección local de prompt revisado
+
+- Se amplió el ejercicio del bloque 32: una aprobación explícita puede crear un archivo nuevo con versión y huella; el rechazo no lo crea, y el flujo RAG puede cargarlo verificando la huella. Las pruebas cubren rechazo, aprobación y modificación de la huella.
+- Limitación: la selección es opcional, el flujo predeterminado usa `v2` sin ella, y el archivo no autentica a quien aprobó. No es una puerta obligatoria de producción ni un despliegue real. Suite: 104 pruebas aprobadas y siete advertencias; no se llamó a API.
+
 ## 2026-12-17 — Bloque 32: matriz y revisión de versiones
 
 - La parte visible de la actividad pide al menos dos versiones del prompt, un punto de supervisión humana para desplegar una versión y una matriz con al menos cinco riesgos. Se documentaron siete riesgos, sus controles y brechas; se registraron las versiones anterior y actual del prompt real con huellas SHA-256.

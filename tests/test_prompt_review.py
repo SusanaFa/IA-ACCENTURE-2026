@@ -31,3 +31,24 @@ def test_review_rejects_non_boolean_decision():
     graph.invoke({"version": "v2"}, config)
     with pytest.raises(ValueError):
         graph.invoke(Command(resume="yes"), config)
+
+
+@pytest.mark.parametrize("decision", [True, False])
+def test_only_approved_review_creates_local_selection(tmp_path, decision):
+    path = tmp_path / "selection.json"
+    graph = build_review_graph()
+    config = {"configurable": {"thread_id": "selection"}}
+    graph.invoke({"version": "v1", "release_path": str(path)}, config)
+    assert not path.exists()
+    graph.invoke(Command(resume=decision), config)
+    assert path.exists() is decision
+    if decision:
+        prompt = build_rag_prompt(str(path)).invoke({"question": "Consulta", "context": "Contexto"})
+        assert prompt.to_messages()[0].content == describe_version("v1")["text"]
+
+
+def test_modified_selection_is_rejected(tmp_path):
+    path = tmp_path / "selection.json"
+    path.write_text('{"version": "v2", "sha256": "alterada"}', encoding="utf-8")
+    with pytest.raises(ValueError, match="huella"):
+        build_rag_prompt(str(path))

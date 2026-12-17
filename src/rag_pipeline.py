@@ -5,20 +5,20 @@ from src.rag_prompt import build_context, build_rag_prompt
 from src.rag_observability import filter_context, log_event, new_trace_id
 
 
-def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event):
+def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event, release_path=None):
     if not question.strip() or k < 1:
         raise ValueError("Se necesita una pregunta y un número positivo de resultados")
     trace_id = new_trace_id()
     event_sink({"trace_id": trace_id, "event": "started"})
     try:
-        return _answer_question(index, model, question, k, event_sink, trace_id)
+        return _answer_question(index, model, question, k, event_sink, trace_id, release_path)
     except Exception:
         # No registrar el texto del error, que podría contener información sensible.
         event_sink({"trace_id": trace_id, "event": "failed"})
         raise
 
 
-def _answer_question(index, model, question, k, event_sink, trace_id):
+def _answer_question(index, model, question, k, event_sink, trace_id, release_path):
     started = perf_counter()
     retrieved = index.similarity_search(question, k=k)
     retrieval_seconds = perf_counter() - started
@@ -31,7 +31,7 @@ def _answer_question(index, model, question, k, event_sink, trace_id):
                   "trace_id": trace_id, "rejected_chunks": rejected}
         event_sink({"trace_id": trace_id, "event": "no_usable_context", "rejected_chunks": rejected})
         return result
-    prompt = build_rag_prompt().invoke({"question": question, "context": build_context(documents)})
+    prompt = build_rag_prompt(release_path).invoke({"question": question, "context": build_context(documents)})
     model_started = perf_counter()
     response = model.invoke(prompt)
     model_seconds = perf_counter() - model_started

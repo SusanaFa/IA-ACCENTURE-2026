@@ -35,9 +35,14 @@ def build_context(documents: list[Document]) -> str:
     return "\n\n".join(sections)
 
 
-def build_rag_prompt():
+def build_rag_prompt(release_path: str | None = None):
     """Prepara un prompt que solicita citas y reconoce información insuficiente."""
+    if release_path is not None:
+        from src.prompt_registry import read_released_prompt
+        system_prompt = read_released_prompt(release_path)
+    else:
+        system_prompt = SYSTEM_PROMPT_V2
     return ChatPromptTemplate.from_messages([
-        ("system", SYSTEM_PROMPT_V2),
+        ("system", system_prompt),
         ("human", "Pregunta:\n{question}\n\nContexto recuperado:\n{context}"),
     ])
