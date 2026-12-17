@@ -2,6 +2,7 @@
 
 ## Estado actual — 2026-12-17
 
+- Bloque 31: trazabilidad y filtro heurístico implementados con pruebas locales; limitaciones y consulta parcial de la consigna registradas en `docs/rag_observability.md`.
 - Bloque 30: decisión provisional de personalización documentada; faltan datos para responder de manera fundada algunos criterios cuantitativos de la actividad.
 - Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
 - Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.

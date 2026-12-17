@@ -2,14 +2,35 @@
 
 from time import perf_counter
 from src.rag_prompt import build_context, build_rag_prompt
+from src.rag_observability import filter_context, log_event, new_trace_id
 
 
-def answer_question(index, model, question: str, *, k: int = 3):
+def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event):
     if not question.strip() or k < 1:
         raise ValueError("Se necesita una pregunta y un número positivo de resultados")
+    trace_id = new_trace_id()
+    event_sink({"trace_id": trace_id, "event": "started"})
+    try:
+        return _answer_question(index, model, question, k, event_sink, trace_id)
+    except Exception:
+        # No registrar el texto del error, que podría contener información sensible.
+        event_sink({"trace_id": trace_id, "event": "failed"})
+        raise
+
+
+def _answer_question(index, model, question, k, event_sink, trace_id):
     started = perf_counter()
-    documents = index.similarity_search(question, k=k)
+    retrieved = index.similarity_search(question, k=k)
     retrieval_seconds = perf_counter() - started
+    documents, rejected = filter_context(retrieved)
+    if not documents:
+        result = {"answer": "No hay contexto recuperado apto; se requiere revisión humana.",
+                  "model_answer": None, "guard_applied": True, "sources": [], "chunk_ids": [],
+                  "retrieval_seconds": retrieval_seconds, "generation_seconds": 0.0,
+                  "total_seconds": perf_counter() - started, "usage": None,
+                  "trace_id": trace_id, "rejected_chunks": rejected}
+        event_sink({"trace_id": trace_id, "event": "no_usable_context", "rejected_chunks": rejected})
+        return result
     prompt = build_rag_prompt().invoke({"question": question, "context": build_context(documents)})
     model_started = perf_counter()
     response = model.invoke(prompt)
@@ -26,12 +47,17 @@ def answer_question(index, model, question: str, *, k: int = 3):
         else:
             answer = "No se recuperó la fuente de la regla de firma y liberación; se requiere revisión humana."
         guard_applied = True
-    return {"answer": answer, "model_answer": model_answer, "guard_applied": guard_applied,
+    result = {"answer": answer, "model_answer": model_answer, "guard_applied": guard_applied,
             "sources": [doc.metadata["source"] for doc in documents],
             "chunk_ids": [doc.metadata["chunk_id"] for doc in documents],
             "retrieval_seconds": retrieval_seconds, "generation_seconds": model_seconds,
             "total_seconds": perf_counter() - started,
-            "usage": response.usage_metadata}
+            "usage": response.usage_metadata, "trace_id": trace_id, "rejected_chunks": rejected}
+    usage = response.usage_metadata or {}
+    event_sink({"trace_id": trace_id, "event": "completed", "rejected_chunks": rejected,
+                "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
+                "total_seconds": result["total_seconds"]})
+    return result
 
 
 def estimate_generation_cost(usage, input_price_per_million, output_price_per_million):

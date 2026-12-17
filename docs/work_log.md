@@ -1,5 +1,11 @@
 # Registro de trabajo
 
+## 2026-12-17 — Bloque 31: trazabilidad y filtro de contexto
+
+- Se consultó la parte visible de la actividad: registro estructurado con `trace_id`, consumo y filtro de inyección sobre el contexto antes del prompt. Se implementaron eventos sin contenido de usuario, registro de tokens de generación cuando están disponibles y filtro heurístico con rechazo de contexto sospechoso.
+- La prueba local verifica trazas, errores sin contenido, eventos JSON y que un patrón de inyección no llegue al modelo. Si no queda contexto, no se invoca el modelo. El filtro no cubre todos los ataques ni reemplaza controles de seguridad. El destino del registro se configura explícitamente; los embeddings y el costo total no están medidos.
+- La consigna completa todavía no pudo obtenerse mediante el conector. No hubo ejecución real ni se usaron datos reales. Suite: 101 pruebas aprobadas y siete advertencias; incluye los cambios locales en preparación del bloque 32.
+
 ## 2026-12-17 — Bloque 30: decisión de personalización
 
 - Se consultó la actividad visible de Skillnest: pide fundamentar una técnica de personalización para el proyecto y considerar costos de datos, infraestructura y tiempo. `docs/personalization_decision.md` compara RAG, fine-tuning, PEFT y soft-prompting y propone RAG con revisión humana y reglas explícitas, citando la evidencia y el error observado.
