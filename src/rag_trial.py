@@ -10,6 +10,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmb
 from src.rag_evaluation import retrieval_metrics
 from src.rag_index import create_index, open_index
 from src.rag_pipeline import answer_question, estimate_generation_cost
+from src.prompt_registry import read_released_prompt
 
 
 CASES = [
@@ -30,6 +31,7 @@ def main():
     parser.add_argument("--model", required=True)
     parser.add_argument("--index-dir", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--release-file", required=True, type=Path, help="Selección local de prompt revisada")
     parser.add_argument("--reuse-index", action="store_true", help="Abre el índice existente en lugar de crearlo")
     parser.add_argument("--case", type=int, choices=range(1, len(CASES) + 1), help="Ejecuta un único caso por número")
     parser.add_argument("--input-price-per-million", type=float)
@@ -41,6 +43,7 @@ def main():
         parser.error("Las tarifas no pueden ser negativas.")
     if not (os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")):
         parser.error("Configura la credencial en el entorno; este ensayo no lee .env.")
+    read_released_prompt(str(args.release_file))
     # El archivo exclusivo conserva resultados parciales si una consulta falla.
     with args.output.open("x", encoding="utf-8") as output:
         embeddings = GoogleGenerativeAIEmbeddings(model=args.embedding_model)
@@ -56,7 +59,7 @@ def main():
         model = ChatGoogleGenerativeAI(model=args.model)
         cases = [CASES[args.case - 1]] if args.case else CASES
         for question, relevant in cases:
-            result = answer_question(index, model, question)
+            result = answer_question(index, model, question, release_path=str(args.release_file))
             generation_cost = None
             if args.input_price_per_million is not None:
                 generation_cost = estimate_generation_cost(result["usage"], args.input_price_per_million,

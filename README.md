@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **104 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **105 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -695,7 +695,8 @@ faltan tarifas o conteos de embeddings; los tiempos simulados no representan
 la latencia real. Revisar manualmente los resultados y las citas.
 
 ```bash
-python -m src.rag_trial --embedding-model gemini-embedding-001 --model gemini-3.1-flash-lite --index-dir docs/evidencias/rag_index_01 --output docs/evidencias/rag_trial_01.jsonl
+python -m src.prompt_review_demo --release-file prompt_selection.json
+python -m src.rag_trial --embedding-model gemini-embedding-001 --model gemini-3.1-flash-lite --index-dir docs/evidencias/rag_index_nuevo --output docs/evidencias/rag_trial_nuevo.jsonl --release-file prompt_selection.json
 ```
 
 La [primera ejecución real](docs/evidencias/rag_trial_01.jsonl) obtuvo una
@@ -743,7 +744,7 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **104 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **105 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el
@@ -799,8 +800,7 @@ conserva dos versiones con huellas SHA-256 y una demostración de pausa para
 revisión humana mediante LangGraph.
 
 La demostración solicita una decisión en la terminal y puede crear una
-selección local de versión aprobada, que el flujo puede usar explícitamente.
-No controla un despliegue real, no autentica a la persona y no ofrece una
-auditoría persistente. El flujo predeterminado puede ejecutarse sin esa
-selección, por lo que el control obligatorio queda pendiente. Las pruebas de
-aprobación y rechazo son locales y simuladas.
+selección local de versión. El flujo RAG exige una selección válida antes de
+consultar el índice o el modelo. El archivo puede fabricarse fuera del grafo:
+no autentica a la persona ni constituye una puerta segura de despliegue real.
+Las pruebas de aprobación y rechazo son locales y simuladas.

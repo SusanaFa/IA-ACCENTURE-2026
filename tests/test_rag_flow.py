@@ -39,36 +39,36 @@ def test_index_persists_and_reopens_without_overwriting(tmp_path):
         open_index(index_path, FakeEmbeddings(), corpus_dir=corpus)
 
 
-def test_pipeline_measures_and_estimates_without_guessing_cost(tmp_path):
+def test_pipeline_measures_and_estimates_without_guessing_cost(tmp_path, reviewed_prompt):
     corpus = tmp_path / "corpus"
     corpus.mkdir()
     (corpus / "02_firma.txt").write_text("La firma es necesaria.", encoding="utf-8")
     index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
-    result = answer_question(index, FakeModel(), "firma", k=1)
+    result = answer_question(index, FakeModel(), "firma", k=1, release_path=reviewed_prompt)
     assert result["sources"] == ["02_firma.txt"]
     assert result["total_seconds"] >= result["retrieval_seconds"]
     assert estimate_generation_cost(result["usage"], 1, 2) == pytest.approx(0.00014)
     assert estimate_generation_cost(None, 1, 2) is None
 
 
-def test_release_guard_preserves_model_answer_and_states_confirmed_rule(tmp_path):
+def test_release_guard_preserves_model_answer_and_states_confirmed_rule(tmp_path, reviewed_prompt):
     corpus = tmp_path / "corpus"
     corpus.mkdir()
     (corpus / "02_firma.txt").write_text("Firma y liberación.", encoding="utf-8")
     index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
-    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberación?", k=1)
+    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberación?", k=1, release_path=reviewed_prompt)
     assert result["guard_applied"] is True
     assert result["model_answer"] == "Respuesta simulada [02_firma.txt]"
     assert "orden entre firma y liberación" in result["answer"]
     assert "cobrar al centro y pagar al médico" in result["answer"]
 
 
-def test_release_guard_requests_review_when_rule_is_not_retrieved(tmp_path):
+def test_release_guard_requests_review_when_rule_is_not_retrieved(tmp_path, reviewed_prompt):
     corpus = tmp_path / "corpus"
     corpus.mkdir()
     (corpus / "otra.txt").write_text("Información no relacionada.", encoding="utf-8")
     index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
-    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberacion?", k=1)
+    result = answer_question(index, FakeModel(), "¿Hay que esperar la liberacion?", k=1, release_path=reviewed_prompt)
     assert result["guard_applied"] is True
     assert "revisión humana" in result["answer"]
     assert "Respuesta simulada" in result["model_answer"]

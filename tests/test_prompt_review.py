@@ -3,6 +3,7 @@ from langgraph.types import Command
 from src.prompt_registry import describe_version
 from src.prompt_review import build_review_graph
 from src.rag_prompt import build_rag_prompt
+from src.rag_pipeline import answer_question
 
 
 def test_registry_tracks_real_prompt_and_different_fingerprints():
@@ -52,3 +53,19 @@ def test_modified_selection_is_rejected(tmp_path):
     path.write_text('{"version": "v2", "sha256": "alterada"}', encoding="utf-8")
     with pytest.raises(ValueError, match="huella"):
         build_rag_prompt(str(path))
+
+
+def test_flow_refuses_missing_or_rejected_selection_before_retrieval(tmp_path):
+    class NeverIndex:
+        def similarity_search(self, question, k):
+            pytest.fail("No debe recuperar documentos sin selección revisada")
+
+    with pytest.raises(ValueError, match="selección"):
+        answer_question(NeverIndex(), object(), "Consulta")
+    missing = tmp_path / "rejected.json"
+    graph = build_review_graph()
+    config = {"configurable": {"thread_id": "rejected"}}
+    graph.invoke({"version": "v2", "release_path": str(missing)}, config)
+    graph.invoke(Command(resume=False), config)
+    with pytest.raises(FileNotFoundError):
+        answer_question(NeverIndex(), object(), "Consulta", release_path=str(missing))

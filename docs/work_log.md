@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-17 — Selección requerida en el flujo RAG local
+
+- `answer_question` y `rag_trial` exigen ahora una selección de prompt con versión y huella válidas antes de recuperar documentos o consultar un modelo. Una prueba verifica que la ausencia o el rechazo impiden la recuperación; la selección se valida también antes de iniciar el ensayo real.
+- Suite local: 105 pruebas aprobadas y siete advertencias. El archivo de selección puede fabricarse fuera del grafo y no autentica a quien decide; el mecanismo no es un control de seguridad o despliegue de producción. No hubo nuevas llamadas a la API.
+
 ## 2026-12-17 — Selección local de prompt revisado
 
 - Se amplió el ejercicio del bloque 32: una aprobación explícita puede crear un archivo nuevo con versión y huella; el rechazo no lo crea, y el flujo RAG puede cargarlo verificando la huella. Las pruebas cubren rechazo, aprobación y modificación de la huella.

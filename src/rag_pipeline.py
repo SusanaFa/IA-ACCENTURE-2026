@@ -8,6 +8,10 @@ from src.rag_observability import filter_context, log_event, new_trace_id
 def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event, release_path=None):
     if not question.strip() or k < 1:
         raise ValueError("Se necesita una pregunta y un número positivo de resultados")
+    if release_path is None:
+        raise ValueError("Se requiere una selección de prompt revisada")
+    # Valida la selección antes de recuperar documentos o consultar al modelo.
+    build_rag_prompt(release_path)
     trace_id = new_trace_id()
     event_sink({"trace_id": trace_id, "event": "started"})
     try:

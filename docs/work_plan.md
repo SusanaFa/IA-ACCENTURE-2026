@@ -2,7 +2,7 @@
 
 ## Estado actual — 2026-12-17
 
-- Bloque 32: siete riesgos documentados, dos versiones de prompt con huella y revisión interactiva local que puede crear una selección utilizable por el flujo. Es opcional y no autentica a quien aprueba. Falta integrar una puerta obligatoria en un despliegue real, que todavía no existe en Examia; no se afirma cumplimiento completo de esa parte.
+- Bloque 32: siete riesgos documentados, dos versiones de prompt con huella y revisión interactiva local. El flujo RAG exige una selección local verificada, pero el archivo puede fabricarse y no autentica a quien aprueba. Falta una puerta segura con identidad y auditoría para un eventual despliegue real, que todavía no existe en Examia.
 - Bloque 31: trazabilidad y filtro heurístico implementados con pruebas locales; limitaciones y consulta parcial de la consigna registradas en `docs/rag_observability.md`.
 - Bloque 30: decisión provisional de personalización documentada; faltan datos para responder de manera fundada algunos criterios cuantitativos de la actividad.
 - Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
