@@ -510,3 +510,62 @@ Los resultados requieren revisión humana.
 
 Este conector utiliza sus propios reintentos y no registra
 costos en el acumulador del cliente REST del proyecto.
+
+## Bloque 19 — Enrutamiento condicional de soporte
+
+Se implementó un clasificador de mensajes ficticios de soporte
+con tres rutas de respuesta: question, complaint y suggestion.
+
+RunnablePassthrough.assign conserva la entrada y agrega la
+categoría. RunnableBranch selecciona una sola ruta.
+Las categorías unknown e inesperadas reciben una respuesta
+fija de aclaración, sin una segunda consulta al modelo.
+
+### Archivos
+
+- [Clasificador y rutas](src/support_router.py)
+- [Script de ejecución](src/support_router_trial.py)
+- [Pruebas simuladas](tests/test_support_router.py)
+- [Revisión de resultados](docs/support_router_observations.md)
+
+### Ejecución
+
+Requiere GEMINI_API_KEY en `.env`.
+Desde la raíz del proyecto:
+
+```bash
+python -m src.support_router_trial
+```
+
+La ejecución consulta Gemini con cuatro mensajes ficticios
+y guarda resultados después de cada caso.
+
+### Evidencias
+
+- [Primera corrida](docs/evidencias/support_router_results_20261217_034925_977990.json)
+- [Segunda corrida](docs/evidencias/support_router_results_20261217_035406_482648.json)
+
+En ambas corridas, las cuatro clasificaciones coincidieron
+con las expectativas definidas previamente.
+
+Tras ajustar los prompts, la segunda respuesta de sugerencia
+dejó de afirmar que la propuesta había sido registrada.
+Persisten contenido irrelevante y expresiones que pueden
+sugerir un canal de atención humana no implementado.
+
+La ruta guardada se deriva de la categoría según las
+condiciones del código; no constituye instrumentación
+independiente de la rama ejecutada.
+
+### Validación y alcance
+
+Nueve pruebas simuladas verifican normalización, transmisión
+del mensaje y contexto, selección exclusiva de rutas y
+respaldo sin segunda llamada al modelo.
+
+Suite completa observada: 50 pruebas aprobadas.
+
+Estas pruebas no garantizan fidelidad semántica.
+Los cuatro casos no permiten estimar desempeño general.
+El contexto es ficticio y las respuestas requieren revisión humana.
+El prototipo no registra solicitudes ni conecta con soporte humano.

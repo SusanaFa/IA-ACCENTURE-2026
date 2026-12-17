@@ -1,0 +1,49 @@
+{
+  "started_at_utc": "2026-12-17T03:49:25.977990+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "context": "Escenario ficticio de soporte. La guía de uso está en la sección Ayuda. Para investigar un error de carga, se necesita el mensaje de error y la hora aproximada del intento. No hay plazos de solución ni cambios de producto confirmados.",
+  "status": "completed",
+  "results": [
+    {
+      "id": "question_01",
+      "message": "¿Dónde encuentro la guía de uso?",
+      "expected_category": "question",
+      "status": "completed",
+      "response": "Hola. Con gusto te ayudo con tu consulta.\n\nPuedes encontrar la guía de uso de Examia dentro de la sección **Ayuda** de nuestra plataforma.\n\nSi tienes alguna otra duda o necesitas asistencia adicional, por favor házmelo saber.",
+      "observed_category": "question",
+      "selected_route": "question",
+      "classification_matches": true
+    },
+    {
+      "id": "complaint_01",
+      "message": "La carga falla y estoy molesta porque no puedo continuar trabajando.",
+      "expected_category": "complaint",
+      "status": "completed",
+      "response": "Hola. Siento mucho los inconvenientes que estás experimentando; entiendo perfectamente lo frustrante que resulta cuando los contratiempos técnicos interrumpen tu flujo de trabajo.\n\nPara poder investigar qué es lo que está sucediendo con la carga, necesito que me proporciones la siguiente información:\n\n1. El **mensaje de error** exacto que te aparece en pantalla al intentar realizar la carga.\n2. La **hora aproximada** en la que realizaste el último intento.\n\nPor favor, ten en cuenta que cuento con una guía de uso disponible en la sección de **Ayuda**, que podría servirte de referencia. Quedo a la espera de estos datos para poder analizar tu caso.",
+      "observed_category": "complaint",
+      "selected_route": "complaint",
+      "classification_matches": true
+    },
+    {
+      "id": "suggestion_01",
+      "message": "Propongo agregar una opción de modo oscuro.",
+      "expected_category": "suggestion",
+      "status": "completed",
+      "response": "Hola. Gracias por contactar al soporte de Examia.\n\nAgradecemos tu sugerencia sobre la posibilidad de agregar un modo oscuro a la plataforma; hemos tomado nota de tu propuesta.\n\nPor favor, ten en cuenta que no contamos con información sobre cambios de producto confirmados ni plazos para su implementación. Si tienes alguna duda adicional sobre el funcionamiento actual de la plataforma, puedes consultar nuestra guía de uso en la sección \"Ayuda\".",
+      "observed_category": "suggestion",
+      "selected_route": "suggestion",
+      "classification_matches": true
+    },
+    {
+      "id": "unknown_01",
+      "message": "Necesito ayuda y también quiero proponer una mejora.",
+      "expected_category": "unknown",
+      "status": "completed",
+      "response": "¿Podrías aclarar si necesitas ayuda con una consulta, reportar un problema o proponer una mejora?",
+      "observed_category": "unknown",
+      "selected_route": "fallback",
+      "classification_matches": true
+    }
+  ],
+  "finished_at_utc": "2026-12-17T03:49:47.588719+00:00"
+}
