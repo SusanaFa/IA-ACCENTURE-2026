@@ -1,0 +1,5 @@
+Período mensual de Examia
+
+El período mensual comprende desde el primer día hasta el último día del mes. La cantidad de días depende del mes y del año.
+
+La fecha que determina la imputación mensual de un examen está pendiente de confirmación. No debe deducirse únicamente a partir de los límites del calendario.

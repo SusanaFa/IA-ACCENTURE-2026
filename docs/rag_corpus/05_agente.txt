@@ -1,0 +1,5 @@
+Agente de consulta de Examia
+
+El prototipo dispone de una herramienta para consultar reglas de negocio conocidas o pendientes y otra para obtener los límites de un mes concreto.
+
+Las herramientas son de consulta. No ejecutan pagos ni cobros, no modifican reportes y no deciden por una persona. La memoria de conversación del prototipo es temporal.

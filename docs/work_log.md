@@ -1,0 +1,100 @@
+# Registro de trabajo
+
+## 2026-12-17 — Inicio de RAG, bloques 24–26
+
+- Se consultaron parcialmente las actividades de Skillnest: el bloque 24 solicita al menos cinco documentos, embeddings y persistencia en Chroma; el 26 solicita recuperación semántica real y un prompt con fuentes. La actividad 25 aún requiere revisión completa. Al abrir páginas Skillnest puede marcar su visualización; no se enviaron entregas.
+- Se creó `docs/rag_corpus/` con cinco documentos de práctica basados en el contexto y reglas confirmadas o pendientes de Examia, `src/rag_corpus.py` para cargarlos y fragmentarlos conservando fuentes, y `src/rag_prompt.py` para preparar contexto y un prompt con citas. No existe todavía búsqueda semántica ni garantía de citas correctas.
+- Verificación local: 85 pruebas aprobadas, seis advertencias de obsolescencia previas. Se comprobó que `langchain_chroma` y `chromadb` no están instalados, y que `langchain_text_splitters` sí. No se instaló nada ni se consumió API; instalación, indexación real y lectura completa de las actividades permanecen pendientes.
+
+## 2026-12-17 — Ensayo real del agente clásico
+
+- La usuaria ejecutó el ensayo autorizado con `gemini-3.1-flash-lite`. La traza `docs/evidencias/ensayo_gemini_2.jsonl` registra cinco casos con datos ficticios. El intento anterior fallido se conserva por separado.
+- Revisión manual: la consulta del período llamó a `get_monthly_period` para febrero de 2024 y obtuvo el día 29; la consulta de firma llamó a `get_exam_rule` con `signature` y recogió la condición de firma y la excepción de liberación. En la misma sesión el segundo turno recordó «Centro Azul»; otra sesión no lo mencionó e indicó no conocer el contexto anterior. Son observaciones de una sola ejecución, no una garantía general.
+- La respuesta sobre firma empleó «proceder con este trámite»; debe revisarse para evitar interpretarla como autorización de ejecutar pagos o cobros. El agente no tiene herramientas para realizarlos. Se mantienen las advertencias de obsolescencia de las clases de memoria.
+
+## 2026-12-17 — Error real de memoria y corrección local
+
+- La usuaria ejecutó el ensayo autorizado con Gemini. El intento falló al procesar la respuesta estructurada del modelo en la memoria: el formato de bloques de texto se interpretó como una lista de mensajes. El archivo `docs/evidencias/ensayo_gemini.jsonl` quedó vacío; no demuestra un ensayo completo. La salida evidencia al menos una respuesta del modelo, pero no permite afirmar qué casos anteriores tuvieron éxito.
+- Se adaptó el agente para convertir los bloques de texto de salida antes de guardar el historial, conservando los pasos intermedios. Se añadió una prueba con respuesta estructurada y un segundo turno.
+- Suite local: 81 pruebas aprobadas, seis advertencias de obsolescencia. La corrección aún no se ha probado con Gemini; se debe usar un nombre nuevo de archivo para no sobrescribir la evidencia del intento fallido.
+
+## 2026-12-17 — Preparación del ensayo con Gemini
+
+- La usuaria autorizó consumir API con datos ficticios. La comprobación de presencia de variables de credencial en el entorno del proceso devolvió falso, sin mostrar valores ni leer archivos de secretos; no se efectuaron llamadas.
+- `src/exam_classic_trial.py` prepara cinco turnos ficticios para observar herramientas, continuidad y aislamiento. La salida JSONL requiere un nombre de archivo nuevo; si el ensayo falla después de crearlo, el archivo puede quedar vacío y no constituye evidencia de éxito. La revisión de la traza debe ser humana.
+- Suite local: 80 pruebas aprobadas, cinco advertencias de obsolescencia. El ensayo fue probado con respuestas simuladas; sigue pendiente una ejecución con Gemini en un entorno que tenga su credencial configurada y un modelo habilitado.
+
+## 2026-12-17 — Agente con interfaz clásica
+
+- Con autorización de la usuaria se instaló y declaró `langchain-classic==1.1.0` (pip instaló además las dependencias transitivas `langchain-text-splitters` y `sqlalchemy`). Se creó `src/exam_classic_agent.py` con `AgentExecutor`, pasos intermedios y `RunnableWithMessageHistory` por sesión.
+- La suite registró 79 pruebas aprobadas y cinco advertencias de obsolescencia; `pip check` no detectó conflictos. Las pruebas usan respuestas programadas y verifican ambas herramientas, respuesta sin herramienta y aislamiento de historiales; no prueban selección autónoma de un modelo real.
+- La biblioteca marca `RunnableWithMessageHistory` e `InMemoryChatMessageHistory` como obsoletos; se utilizan para seguir la actividad. Falta una instalación limpia y la ejecución con API, sujeta a autorización separada. El agente moderno anterior y su demostración permanecen disponibles.
+
+## 2026-12-17 — Contraste con actividades y traza ficticia
+
+- Tras cerrar el índice lateral se revisó el contenido principal de las actividades 21, 22 y 23 y las lecciones sobre herramientas estructuradas y trazas. El bloque 21 indica expresamente `AgentExecutor`, `create_tool_calling_agent`, `return_intermediate_steps=True` y dos invocaciones reales; el prototipo actual no cumple literalmente esa interfaz. El bloque 22 muestra `RunnableWithMessageHistory` y prueba de contexto y aislamiento; el 23 pide trazas persistentes y límites respaldados por ejecuciones.
+- `src/exam_agent_demo.py` reproduce dos turnos con llamadas programadas y puede crear un archivo JSONL nuevo sin sobrescribir uno existente. `docs/evidencias/exam_agent_demo_20261217.jsonl` se generó con datos ficticios: no demuestra selección autónoma ni ejecución con modelo real. Se aclararon los docstrings de las herramientas y se amplió el documento de autonomía.
+- Verificación: 75 pruebas aprobadas; demostración local completada sin API. No se instalaron dependencias ni se modificaron datos reales. La instalación de `langchain-classic` y el uso de API requieren autorización.
+
+## 2026-12-17 — Aprobación humana simulada
+
+- Se añadió `src/approval_simulation.py`, un ejercicio aislado en memoria que exige una decisión booleana explícita antes de ejecutar una acción ficticia. El rechazo y la ausencia de decisión bloquean la ejecución; no permite repetirla ni cambiar la decisión.
+- `tests/test_approval_simulation.py` verifica aprobación, rechazo, ausencia de decisión y transiciones inválidas. La suite completa finalizó con 74 pruebas aprobadas, sin API ni datos reales.
+- Limitaciones: no está integrado al agente, no autentica personas y no constituye control para operaciones reales. Falta revisar las consignas completas y la ejecución con un modelo real, sujeta a autorización.
+
+## 2026-12-17 — Dependencia del prototipo
+
+- Tras la autorización de la usuaria se agregó `langchain==1.5.3` a `requirements.txt`, para el prototipo con `create_agent`. No se instaló ni actualizó ningún paquete.
+- Verificaciones del entorno existente: `pip check` no encontró conflictos y la suite local completó 70 pruebas aprobadas. El modelo utilizado en las pruebas del agente es simulado.
+- Pendientes: instalación limpia reproducible, revisión completa de consignas y aceptación académica de la alternativa a `langchain_classic`. No se ha realizado una llamada real a API.
+
+## 2026-12-17 — Consulta parcial y prototipo local de bloques 21–23
+
+- La sesión autenticada permitió consultar Skillnest. La actividad del bloque 21 muestra al menos dos herramientas y una base `langchain_classic`; el bloque 22 integra herramienta estructurada y memoria; la actividad core del 23 pide clasificación de riesgo, supervisión y trazas. El conector no expuso el contenido completo de las páginas: queda pendiente revisarlo y verificar todos los criterios. Abrir páginas puede actualizar automáticamente el progreso de visualización del curso; no se envió ninguna entrega.
+- Se añadió `get_monthly_period` con parámetros validados y un agente experimental con `create_agent`, memoria temporal separada por sesión y dos herramientas de consulta. Se preparó `docs/agent_autonomy.md`. No hay flujo de aprobación simulada ni persistencia de trazas.
+- `langchain` y `langgraph` estaban instalados, pero no declarados como dependencias directas: el prototipo no acredita instalación reproducible ni equivalencia con la interfaz clásica del curso. No se instalaron paquetes ni modificó `requirements.txt`.
+- Verificación: `.\venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: 70 aprobadas, con modelo simulado y sin llamadas a API. La primera ejecución con `python` falló porque el comando no estaba disponible; el entorno virtual requirió autorización de ejecución fuera del sandbox.
+- Falta probar con modelo real previa autorización, validar los criterios completos y acordar dependencias. No se acredita aprobación académica.
+
+## 2026-12-17 — Línea base y herramienta inicial
+
+- Objetivo: revisar hasta el Bloque 20 e iniciar una herramienta local para el Bloque 21.
+- Referencia: commit `b0866a8`; `src/exam_tools.py` y `tests/test_exam_tools.py` fueron creados después y no tienen commit.
+- La herramienta consulta reglas confirmadas o pendientes; las pruebas cubren temas conocidos y desconocidos.
+- Verificación registrada: `python -m pytest tests -v` desde la raíz: 62 aprobadas antes de la herramienta. Después, `python -m pytest tests -q -p no:cacheprovider`: 67 aprobadas. Pruebas simuladas/locales, sin API.
+- Evidencia: salida de terminal de esas ejecuciones; no se generó archivo de resultados nuevo. Las corridas reales anteriores permanecen en `docs/evidencias/`.
+- Límite: todavía no existe agente. Una primera ejecución desde la carpeta contenedora falló al importar `src`; repetir desde la raíz correcta resolvió la ubicación.
+
+## 2026-12-17 — Plan y reglas de trabajo
+
+- Objetivo: documentar instrucciones, plan aprobado y registro verificable para los bloques 21–23.
+- Archivos: `AGENTS.md`, `docs/work_plan.md` y `docs/work_log.md`, para conservar reglas, criterios y antecedentes.
+- Verificación: revisión del estado Git y comprobación local de módulos: `langchain_classic` no está instalado; `langgraph` está disponible. No se instaló nada ni se consultó una API.
+- Evidencia: documentación de este registro. Consigna académica pendiente; los ejemplos del profesor no acreditan aprobación académica.
+- Siguiente paso: comprobar qué alternativa instalada permite construir y probar el agente sin agregar dependencias; si no es viable, documentar el bloqueo y avanzar con trabajo independiente.
+
+## 2026-12-17 — Compatibilidad del agente
+
+- Se comprobó mediante `importlib.util.find_spec` que `langchain_classic` no está instalado y que `langchain` y `langgraph` sí están presentes. También se inspeccionó la firma local de `langchain.agents.create_agent`.
+- Limitación: `langchain` y `langgraph` no figuran como dependencias directas en `requirements.txt`. Su presencia en este entorno no garantiza una instalación reproducible. No se instaló ni actualizó ningún paquete.
+- Decisión pendiente: verificar la consigna y acordar la dependencia explícita y su versión antes de incorporar un agente basado en ella. El ejemplo del profesor requiere `langchain_classic`.
+- Evidencia: salida de las comprobaciones locales; no hubo consultas a modelos.
+
+## 2026-12-17 — Propuesta de dependencia y acceso a consignas
+
+- Objetivo: contrastar una dependencia reproducible y verificar el acceso al portal de aprendizaje.
+- Archivos: `docs/work_plan.md` recoge la propuesta provisional; este registro conserva los resultados.
+- Verificación local: `python -m pip show langchain langchain-core langchain-google-genai langgraph` informó versiones 1.5.3, 1.9.3, 4.6.0 y 1.3.1, respectivamente. `python -m pip check`: `No broken requirements found.` No se instaló ni actualizó ningún paquete.
+- Propuesta: `langchain==1.5.3`, ya instalado, para `create_agent`; su compatibilidad funcional y una instalación limpia siguen sin verificarse. El material del profesor usa otra interfaz mediante `langchain_classic`.
+- La consulta web pública del portal mostró acceso mediante inicio de sesión. No hay disponible una herramienta de navegador interactivo con acceso a la sesión personal; no se verificó una sesión autenticada ni se consultaron las consignas.
+- Evidencia: salida de comandos y página pública de acceso. La validación académica y el ensayo real con API siguen pendientes; ninguna aprobación académica está acreditada.
+- Siguiente paso: revisar las consignas oficiales cuando estén disponibles y decidir la interfaz y dependencia antes de implementarlas.
+
+## 2026-12-17 — Investigación de acceso al navegador
+
+- Objetivo: identificar una integración de navegador sin instalar ni configurar complementos.
+- Se inspeccionaron las herramientas disponibles: no se expone `node_repl`, necesario para inicializar la guía local de control de Windows. Por tanto, no se comprobó una sesión personal mediante esa vía.
+- La búsqueda del directorio de complementos mostró Opera Browser Connector y TinyFish como opciones disponibles pero no instaladas. Su compatibilidad efectiva con esta sesión y el portal no se ha probado.
+- La carpeta `docs/course_requirements` y sus consignas no estaban disponibles en la comprobación; permanece pendiente contrastar los bloques con las consignas oficiales.
+- Verificaciones: consulta de herramientas y del directorio de complementos; inspección de nombres de archivos. Sin instalación, llamadas a Gemini ni pruebas de código.
+- Siguiente paso: leer las consignas cuando la usuaria las haya guardado y evaluar las decisiones de implementación y dependencias.

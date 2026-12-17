@@ -1,0 +1,5 @@
+Alcance actual de Examia
+
+Examia es un proyecto de aprendizaje que busca apoyar la conciliación mensual de exámenes. La IA debe explicar resultados y ayudar a preparar resúmenes.
+
+La lectura de reportes y la conciliación automática aún no están implementadas. Las reglas y cálculos financieros deben ser explícitos, confirmados y revisados por una persona.

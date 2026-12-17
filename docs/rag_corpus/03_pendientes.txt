@@ -1,0 +1,5 @@
+Reglas pendientes de Examia
+
+La fecha que determina la imputación mensual todavía está pendiente de confirmación. El tratamiento de exámenes rechazados también está pendiente de definición.
+
+Los casos que dependen de estas decisiones deben señalarse para revisión humana. No se deben inventar reglas para resolverlos.
