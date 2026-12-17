@@ -2,11 +2,13 @@
 
 ## Estado actual — 2026-12-17
 
+- Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
 - Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.
 - Bloques 24, 26 y 27: índice Chroma, recuperación y evaluación implementados. La corrida real con el corpus corregido cubre ocho consultas; una salvaguarda limitada se aplicó al caso de liberación. Las respuestas siguen sujetas a revisión humana.
 - Bloque 25: réplica guiada ejecutada en una carpeta temporal con embeddings reales y cinco elementos recuperados al reabrir el índice. El ejercicio no se entrega ni se commitea, según la actividad.
-- Bloque 28: tiempos y tokens de generación registrados, y costo de generación estimado de manera parcial. No se registraron tokens de embeddings y el costo total permanece desconocido. La instalación limpia de las dependencias actuales está pendiente.
-- La evidencia, los cambios más recientes y la revisión de costos aún no tienen commit; los índices Chroma locales y la réplica de práctica no deben añadirse al repositorio.
+- Bloque 28: tiempos y tokens de generación registrados, y costo de generación estimado de manera parcial. No se registraron tokens de embeddings y el costo total permanece desconocido. En una copia y entorno nuevos del mismo equipo, la usuaria confirmó Python 3.14.7, 91 pruebas aprobadas y `pip check` sin conflictos.
+- La usuaria decidió continuar sin esperar la medición del costo total de RAG. La copia limpia se verificó antes de declarar directamente `google-genai==3.9.0` para el bloque 29.
+- Los avances anteriores a la instalación limpia se subieron hasta `ba64348`. El registro de la instalación limpia y los cambios del bloque 29 aún no tienen commit; los índices Chroma locales y la réplica de práctica no deben añadirse al repositorio.
 
 Las secciones siguientes conservan el plan y las decisiones en orden histórico; cuando difieran de este resumen, prevalece el estado actual y el registro de trabajo.
 

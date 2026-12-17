@@ -46,7 +46,7 @@ Esta versión implementa la base técnica de integración con Gemini y los avanc
 - Documento de límites de autonomía y simulación aislada de aprobación humana (bloque 23).
 - Avance de RAG: corpus de práctica, fragmentación con fuentes y preparación de prompt (bloques 24–26, aún incompletos).
 
-La última suite local registrada tuvo **91 pruebas aprobadas**. Las pruebas
+La última suite local registrada tuvo **93 pruebas aprobadas**. Las pruebas
 del agente usan modelos simulados; también se conserva una ejecución real
 con Gemini y datos ficticios, descrita más abajo.
 
@@ -80,8 +80,10 @@ La aprobación de cobros y pagos corresponderá a una persona.
 
 Una versión anterior de las dependencias se comprobó con Python 3.12 en
 Linux y en una instalación limpia de Windows. Esas comprobaciones preceden
-la incorporación del agente y no verifican la instalación limpia de los
-requisitos actuales. En el entorno existente, `pip check` no detectó conflictos.
+la incorporación del agente. Posteriormente, la usuaria confirmó en una copia
+y entorno nuevos del mismo equipo: Python 3.14.7, `pip check` sin conflictos y
+91 pruebas aprobadas con siete advertencias. La comprobación no equivale a una
+prueba en otro equipo.
 
 Las instrucciones siguientes corresponden a Windows con Git Bash.
 
@@ -731,8 +733,7 @@ comparación directa con la primera corrida.
 La réplica guiada del bloque 25 se ejecutó fuera del repositorio con embeddings
 reales: la salida compartida informó cinco fragmentos y cinco elementos al
 reabrir el índice, como espera la actividad. El ejercicio no se entrega ni se
-commitea. La consulta completa de algunas actividades de Skillnest y la
-instalación limpia de los requisitos actuales siguen pendientes.
+commitea. La consulta completa de algunas actividades de Skillnest sigue pendiente.
 
 ## Suite actual y registro de trabajo
 
@@ -742,8 +743,30 @@ Desde la raíz del proyecto, con el entorno virtual activo:
 python -m pytest tests -q -p no:cacheprovider
 ```
 
-Último resultado registrado: **91 pruebas aprobadas y siete advertencias de
+Último resultado registrado: **93 pruebas aprobadas y siete advertencias de
 obsolescencia**. Las pruebas de la suite son locales y simuladas; no
 sustituyen la revisión de la ejecución real ni una aprobación académica.
 Los antecedentes y tareas pendientes se detallan en el
 [plan](docs/work_plan.md) y el [registro de trabajo](docs/work_log.md).
+
+## Bloque 29 — Dataset para personalización
+
+El [dataset de práctica](src/dataset_tuning.py) contiene 16 consultas ficticias
+distribuidas por igual entre cuatro temas: firma, imputación mensual, exámenes
+rechazados y otros. Su salida es un JSON con el tema de la consulta: no decide
+imputaciones, pagos ni tratamientos de exámenes.
+
+La ejecución local construye ejemplos `TuningExample`, cuenta las categorías y
+valida entradas vacías o duplicadas, JSON, claves y categorías permitidas:
+
+```bash
+python -m src.dataset_tuning
+```
+
+Resultado observado: 16 ejemplos, cuatro por categoría y cero problemas.
+Las [pruebas](tests/test_dataset_tuning.py) también introducen ejemplos
+incorrectos para comprobar que el validador los detecta. La validación no
+demuestra que un modelo generalice ni que las etiquetas sean suficientes para
+uso real; no se ha enviado ningún entrenamiento ni se ha personalizado un modelo.
+El SDK `google-genai==3.9.0`, ya instalado previamente como dependencia
+transitiva, se declaró explícitamente en `requirements.txt`.

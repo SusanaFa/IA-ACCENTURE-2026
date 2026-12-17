@@ -1,5 +1,16 @@
 # Registro de trabajo
 
+## 2026-12-17 — Bloque 29: dataset de personalización
+
+- La usuaria autorizó continuar al bloque 29 y decidió no bloquear el avance por el costo total de RAG desconocido. La actividad visible solicita un dataset propio de al menos 10 ejemplos, balance, validación y comprobar que el validador detecta datos rotos; la preparación no requiere enviar entrenamiento.
+- `src/dataset_tuning.py` prepara 16 ejemplos ficticios en cuatro categorías equilibradas para clasificar el tema de una consulta, sin decidir reglas financieras. La ejecución local informó 16 ejemplos, cuatro por categoría y cero problemas; las pruebas incluyen JSON inválido, duplicados, esquema y tipo incorrectos.
+- `google-genai==3.9.0` ya estaba instalado como dependencia transitiva y se declaró explícitamente. `pip check` no encontró conflictos. Suite local: 93 pruebas aprobadas y siete advertencias. No se llamó a API, no se envió un trabajo de tuning ni se evaluó generalización. La nueva declaración directa aún no se ha probado en una instalación limpia posterior al cambio.
+
+## 2026-12-17 — Pruebas en copia y entorno nuevos
+
+- La usuaria informó que, siguiendo el procedimiento de clonación e instalación limpia en Windows con Git Bash, la suite terminó con `91 passed, 7 warnings in 8.73s`.
+- La usuaria confirmó `Python 3.14.7` y `No broken requirements found.` como salida de `pip check`. Evidencia: salidas compartidas en la conversación. Las pruebas son locales y simuladas, sin llamadas a Gemini; la comprobación se realizó en una copia nueva del mismo equipo.
+
 ## 2026-12-17 — Revisión documental antes del cierre
 
 - Se contrastaron el README, el registro, el plan y la evidencia real. Se añadió al comienzo de `docs/work_plan.md` un estado actual para distinguirlo de las decisiones históricas. La réplica del bloque 25 está ejecutada, el costo total de RAG permanece desconocido y la instalación limpia de las dependencias actuales está pendiente.
