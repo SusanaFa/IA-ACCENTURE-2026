@@ -569,3 +569,34 @@ Estas pruebas no garantizan fidelidad semántica.
 Los cuatro casos no permiten estimar desempeño general.
 El contexto es ficticio y las respuestas requieren revisión humana.
 El prototipo no registra solicitudes ni conecta con soporte humano.
+
+## Bloque 20 — Respaldo ante fallos técnicos
+
+Se implementó build_resilient_chain mediante with_fallbacks.
+Envuelve una cadena y devuelve una respuesta fija ante
+errores seleccionados de conexión, timeout y límite de uso.
+
+No reintenta la cadena principal ni consulta otro modelo.
+Los errores de autenticación, permisos y petición inválida
+siguen propagándose.
+
+### Archivos
+
+- [Implementación](src/support_resilience.py)
+- [Pruebas simuladas](tests/test_support_resilience.py)
+- [Alcance y limitaciones](docs/support_resilience_observations.md)
+
+### Validación
+
+```bash
+python -m pytest tests/test_support_resilience.py -v
+```
+
+Doce pruebas simuladas verifican éxito, respaldo, fallos
+en ambas etapas del enrutador y propagación de errores
+no contemplados.
+
+Suite completa observada: 62 pruebas aprobadas.
+
+No se provocaron errores reales de Gemini ni se verificó
+recuperación ante un HTTP 429 real.
