@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-17 — Bloque 30: decisión de personalización
+
+- Se consultó la actividad visible de Skillnest: pide fundamentar una técnica de personalización para el proyecto y considerar costos de datos, infraestructura y tiempo. `docs/personalization_decision.md` compara RAG, fine-tuning, PEFT y soft-prompting y propone RAG con revisión humana y reglas explícitas, citando la evidencia y el error observado.
+- No se estimaron cifras sin evidencia ni se entrenó un modelo. La decisión es provisional y las preguntas cuantitativas sin datos quedan sin responder; la lectura de la consigna completa sigue limitada por el conector.
+
 ## 2026-12-17 — Bloque 29: dataset de personalización
 
 - La usuaria autorizó continuar al bloque 29 y decidió no bloquear el avance por el costo total de RAG desconocido. La actividad visible solicita un dataset propio de al menos 10 ejemplos, balance, validación y comprobar que el validador detecta datos rotos; la preparación no requiere enviar entrenamiento.

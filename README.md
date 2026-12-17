@@ -770,3 +770,11 @@ demuestra que un modelo generalice ni que las etiquetas sean suficientes para
 uso real; no se ha enviado ningún entrenamiento ni se ha personalizado un modelo.
 El SDK `google-genai==3.9.0`, ya instalado previamente como dependencia
 transitiva, se declaró explícitamente en `requirements.txt`.
+
+## Bloque 30 — Decisión de personalización
+
+La [decisión documentada](docs/personalization_decision.md) compara RAG,
+fine-tuning completo, PEFT y soft-prompting para Examia, considerando datos,
+infraestructura y tiempo. Propone mantener RAG con fuentes revisadas y reglas
+financieras explícitas; es una decisión provisional y no demuestra viabilidad
+en producción. No se inventaron costos ni se entrenó un modelo.

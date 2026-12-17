@@ -2,6 +2,7 @@
 
 ## Estado actual — 2026-12-17
 
+- Bloque 30: decisión provisional de personalización documentada; faltan datos para responder de manera fundada algunos criterios cuantitativos de la actividad.
 - Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
 - Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.
 - Bloques 24, 26 y 27: índice Chroma, recuperación y evaluación implementados. La corrida real con el corpus corregido cubre ocho consultas; una salvaguarda limitada se aplicó al caso de liberación. Las respuestas siguen sujetas a revisión humana.
