@@ -1,5 +1,28 @@
 # Registro de trabajo
 
+## 2026-12-18 — Reorganización del README
+
+- Por solicitud de la usuaria se reorganizó el README como una guía breve: alcance y reglas, requisitos, arranque, comprobación, apagado, pruebas y enlaces a documentación. La demostración principal usa el modo simulado y no requiere Gemini.
+- El contenido anterior, incluidos los cambios locales de preparación de la revisión cruzada, se conservó en `docs/readme_historico_bloques_1_41.md` como referencia histórica. Sus cifras y estados describen momentos anteriores y no deben confundirse con el estado actual.
+- El cambio es documental: no se ejecutaron nuevas llamadas a API ni pruebas finales. La revisión cruzada humana continúa pendiente.
+
+## 2026-12-18 — Suite en entorno limpio
+
+- Finalizó la instalación de `requirements.txt` en un entorno nuevo dentro del clon `e6636a5`. `pip check` no encontró conflictos y la suite obtuvo 155 pruebas aprobadas con 8 advertencias.
+- Se repitieron los 15 escenarios con el cliente del entorno recién instalado y las imágenes reconstruidas: 15/15. Evidencia adicional `docs/evidencias/revision_limpia_02.jsonl`. El proyecto Compose exclusivo se detuvo. Se usó un archivo auxiliar para dar nombres distintos a las imágenes, por lo que la prueba no reproduce literalmente cada comando del README.
+- La revisión humana sigue pendiente. El clon no incluye las mejoras locales del README posteriores a `e6636a5`; algunas dependencias transitivas variaron respecto al entorno anterior.
+
+## 2026-12-18 — Comprobación desde clon del repositorio remoto
+
+- Se clonó `main` remoto en la carpeta temporal `examia_revision_2cd775350c`, commit `e6636a5`, con árbol inicialmente limpio. Las mejoras locales posteriores del README no están en esa versión remota.
+- Se reconstruyeron las dos imágenes con nombres exclusivos y una composición temporal propia; ambos servicios estuvieron sanos y los 15 escenarios ficticios pasaron. Evidencia: `docs/evidencias/revision_limpia_01.jsonl`. Se detuvieron los servicios y la red de la prueba.
+- El cliente HTTP de esta primera corrida usó el entorno Python original mientras se preparaba uno limpio en el clon; por ello no debe presentarse ese resultado como una verificación completa de la instalación Python aislada. No sustituye la revisión por un par ni la autorrevisión diferida.
+
+## 2026-12-18 — Preparación de la revisión cruzada
+
+- Se volvió a consultar la actividad oficial del bloque 38. La revisión requiere un par o, si no está disponible, autorrevisión diferida al menos un día, en una terminal nueva y desde un clon limpio siguiendo el README. No se ha realizado ninguna de las dos.
+- Se verificó que los archivos esenciales del despliegue estén versionados en el commit local actual. Se ampliaron las instrucciones del README y se prepararon los seis criterios VC-1 a VC-6 como pendientes en `docs/verificacion_cruzada.md`; no se asignaron resultados ni se simuló una revisión humana.
+
 ## 2026-12-18 — Repetición con código confirmado
 
 - Se confirmó el código de los bloques 38–41 en el commit local `9bb8400` y se repitieron los 15 escenarios de la composición: 15 aprobados, con componentes simulados y sin Gemini. Evidencias: `docs/evidencias/integral_commit_01.jsonl` y `docs/registro_integral_commit.md`. El generador no detectó cambios en las rutas de código que revisa.

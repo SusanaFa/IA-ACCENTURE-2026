@@ -2,7 +2,7 @@
 
 ## Estado actual — 2026-12-18
 
-- Bloques 38–41: composición ejecutada con datos ficticios; línea de base de 13/15, dos ajustes hasta 15/15 y repetición idéntica. Suite completa: 155 aprobadas; cuatro defectos detectados en copias. Tras confirmar el código en `9bb8400`, se repitieron 15/15. Falta reproducción desde clon limpio y revisión cruzada. Véase `docs/course_review_38_41.md`.
+- Bloques 38–41: composición ejecutada con datos ficticios; línea de base de 13/15, dos ajustes hasta 15/15 y repetición idéntica. La reproducción técnica desde un clon remoto `e6636a5` tuvo 155 pruebas y 15 escenarios aprobados; usó etiquetas de imagen separadas. Sigue pendiente la revisión cruzada humana. Véanse `docs/course_review_38_41.md` y `docs/revision_copia_limpia.md`.
 
 - Bloque 37: siete controles estáticos y seis comprobaciones de imagen pasaron con Docker 29.7.2; los 12 casos HTTP funcionaron en el contenedor temporal. Evidencia y límites en `docs/registro_bloque_37.md`. Falta revisión de la usuaria y aprobación académica; no se probó RAG real dentro del contenedor.
 

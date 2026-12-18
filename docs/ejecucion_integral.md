@@ -12,4 +12,4 @@ Después se confirmó el código en `9bb8400` y se repitieron los 15 escenarios:
 
 ## Qué falta
 
-Falta completar la revisión humana o cruzada y comprobar la reproducción desde un clon limpio. La ejecución no equivale a aprobación académica.
+La reproducción técnica desde un clon remoto se documenta en `docs/revision_copia_limpia.md`: 155 pruebas y 15 escenarios aprobados en un entorno nuevo, con etiquetas separadas para las imágenes. Falta completar la revisión humana o cruzada. La ejecución no equivale a aprobación académica.
