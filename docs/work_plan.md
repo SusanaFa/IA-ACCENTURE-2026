@@ -2,6 +2,8 @@
 
 ## Estado actual — 2026-12-18
 
+- Bloques 38–41: composición ejecutada con datos ficticios; línea de base de 13/15, dos ajustes hasta 15/15 y repetición idéntica. Suite completa: 155 aprobadas; cuatro defectos detectados en copias. Falta confirmar código, comprobar la ejecución contra ese commit y completar revisión cruzada. Véase `docs/course_review_38_41.md`.
+
 - Bloque 37: siete controles estáticos y seis comprobaciones de imagen pasaron con Docker 29.7.2; los 12 casos HTTP funcionaron en el contenedor temporal. Evidencia y límites en `docs/registro_bloque_37.md`. Falta revisión de la usuaria y aprobación académica; no se probó RAG real dentro del contenedor.
 
 - Módulo 3, bloques 33–36: ficha, autorrevisión, API local y tabla de casos preparados. Pruebas finales autorizadas: 145 pruebas internas aprobadas y 12 casos HTTP locales aprobados, sin consulta RAG real en el servicio. Presupuesto y costo actual sin confirmar; verificadores académicos, contenedor y revisión académica pendientes. Véase `docs/course_review_33_36.md`.

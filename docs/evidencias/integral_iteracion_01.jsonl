@@ -1,0 +1,15 @@
+{"id": "E-01", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-02", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-03", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-04", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-05", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-06", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-07", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-08", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "E-09", "passed": true, "expected_status": 422, "actual_status": 422, "mode": null}
+{"id": "E-10", "passed": true, "expected_status": 422, "actual_status": 422, "mode": null}
+{"id": "C-01", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "C-02", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "C-03", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "C-04", "passed": true, "expected_status": 200, "actual_status": 200, "mode": "simulated"}
+{"id": "C-05", "passed": false, "expected_status": 200, "actual_status": 200, "mode": "simulated"}

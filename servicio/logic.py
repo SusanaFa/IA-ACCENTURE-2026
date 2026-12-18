@@ -22,6 +22,18 @@ def get_period(year: int, month: int) -> str:
 
 def answer_practice_query(question: str) -> dict:
     # El índice y la selección se configuran explícitamente; no se lee .env.
+    mode = os.getenv("EXAMIA_MODE", "real")
+    if mode not in {"real", "simulated"}:
+        raise ServiceUnavailable("Modo inválido")
+    if mode == "simulated":
+        from servicio.practice import PracticeIndex, PracticeModel
+        from src.rag_pipeline import answer_question
+        # Se necesita una selección local revisada también para el modo simulado.
+        release_path = os.getenv("EXAMIA_PROMPT_RELEASE")
+        if not release_path:
+            raise ServiceUnavailable("Selección de prompt no configurada")
+        result = answer_question(PracticeIndex(), PracticeModel(), question, release_path=release_path)
+        return {**{key: result[key] for key in ("answer", "sources", "trace_id")}, "mode": "simulated"}
     index_path = os.getenv("EXAMIA_INDEX_DIR")
     release_path = os.getenv("EXAMIA_PROMPT_RELEASE")
     model_name = os.getenv("EXAMIA_GEMINI_MODEL")
@@ -36,4 +48,4 @@ def answer_practice_query(question: str) -> dict:
                        corpus_dir=Path("docs/rag_corpus"))
     result = answer_question(index, ChatGoogleGenerativeAI(model=model_name), question,
                              release_path=release_path)
-    return {key: result[key] for key in ("answer", "sources", "trace_id")}
+    return {**{key: result[key] for key in ("answer", "sources", "trace_id")}, "mode": "real"}

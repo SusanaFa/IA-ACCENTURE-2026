@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: examia-api:0.2
+    environment:
+      EXAMIA_MODE: simulated
+      EXAMIA_PROMPT_RELEASE: /practice/prompt.json
+    volumes:
+      - ./docs/evidencias/gate2_prompt_01.json:/practice/prompt.json:ro
+    ports:
+      - "127.0.0.1:18000:8000"
+  interface:
+    build: ./interfaz
+    image: examia-interface:0.2
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18080:8080"

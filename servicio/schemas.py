@@ -19,6 +19,7 @@ class QueryOutput(BaseModel):
     answer: str = Field(description="Respuesta o solicitud de revisión humana.")
     sources: list[str] = Field(description="Fuentes recuperadas en el corpus ficticio.")
     trace_id: str = Field(description="Identificador de la consulta.")
+    mode: str = Field(description="Modo explícito: real o simulado.")
 
 
 class RuleOutput(BaseModel):

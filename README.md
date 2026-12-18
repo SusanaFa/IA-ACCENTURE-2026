@@ -847,6 +847,26 @@ python verificar_imagen.py examia:0.1
 
 La comprobación estática pasó siete reglas orientativas. Se construyó localmente `examia:0.1` con Docker 29.7.2 y la [prueba final](docs/registro_bloque_37.md) pasó seis comprobaciones, incluidos los 12 casos HTTP. La revisión de archivos se limita a dos rutas y la prueba no incluye una consulta RAG exitosa. Para RAG se necesitarían configuración, índice y selección externos; la imagen por sí sola no configura Gemini. No usar datos reales ni exponer el puerto públicamente.
 
+## Bloques 38–41 — composición y ejecución integral en preparación
+
+La [revisión de las consignas](docs/course_review_38_41.md) describe los pendientes. `compose.yaml` prepara una API y una interfaz con puertos locales `127.0.0.1:18000` y `127.0.0.1:18080`; la interfaz usa la dirección interna `http://api:8000`. El modo de la composición es **simulado explícito**: usa corpus ficticio, recuperación por temas y un modelo de práctica sin llamadas a Gemini. No es una alternativa que se active automáticamente cuando falle el proveedor real. Se monta en lectura la selección de prompt de práctica registrada en `docs/evidencias/gate2_prompt_01.json`.
+
+Para evitar que Compose lea automáticamente un archivo `.env` local, se indica un archivo sin secretos en cada comando:
+
+```bash
+docker compose --env-file config/compose.defaults config --quiet
+docker compose --env-file config/compose.defaults build
+docker compose --env-file config/compose.defaults up -d --wait
+```
+
+Si el arranque tiene éxito, la interfaz se encuentra en `http://127.0.0.1:18080` y la salud de la API en `http://127.0.0.1:18000/health`. Para detener únicamente esa composición iniciada manualmente:
+
+```bash
+docker compose --env-file config/compose.defaults down
+```
+
+`python verificar_stack.py --output docs/evidencias/escenarios_01.jsonl` ejecuta una prueba con proyecto temporal propio; ese archivo de salida debe ser nuevo. `registrar_ejecucion.py` genera un registro a partir de una evidencia existente. La composición se probó con 15 escenarios ficticios: dos ajustes llevaron la línea de base de 13/15 a 15/15 y una repetición produjo los mismos resultados. La suite completa tuvo 155 pruebas aprobadas y 8 advertencias. El [registro integral](docs/registro_ejecucion_integral.md) advierte que el código no estaba confirmado; falta verificar una ejecución con un commit identificable y completar la revisión cruzada. No introducir datos reales ni claves en la interfaz o los archivos de evidencia.
+
 Para sincronizar un índice de práctica existente, `src.rag_index.update_index(corpus_dir, index_dir, embeddings)` añade o actualiza fragmentos y retira los que ya no pertenecen al corpus. Conserva los fragmentos sin cambios y devuelve sus cantidades. Usa el mismo modelo de embeddings con el que se creó el índice y un solo proceso escritor; estas condiciones no se comprueban automáticamente. Si la actualización falla, hay que reintentarlo antes de abrir el índice. Se ha probado localmente con embeddings simulados, no con Gemini.
 
 La [revisión del Gate 2](docs/gate2_review.md) contrasta la rúbrica, los cuatro

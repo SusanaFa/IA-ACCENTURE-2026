@@ -16,7 +16,7 @@ def test_http_cases(case):
 
 def test_query_adapts_injected_rag_without_external_calls(monkeypatch):
     monkeypatch.setattr(logic, "answer_practice_query", lambda question: {
-        "answer": "Respuesta ficticia [regla.txt]", "sources": ["regla.txt"], "trace_id": "demo"})
+        "answer": "Respuesta ficticia [regla.txt]", "sources": ["regla.txt"], "trace_id": "demo", "mode": "simulated"})
     with TestClient(app) as client:
         response = client.post("/queries", json={"question": " ¿Qué regla aplica? "})
     assert response.status_code == 200

@@ -1,5 +1,21 @@
 # Registro de trabajo
 
+## 2026-12-18 — Ejecución integral autorizada de los bloques 38–41
+
+- La usuaria autorizó ejecutar la composición con datos ficticios. La primera corrida completó 12/12. Se añadieron tres controles: la línea de base ampliada fue 13/15 y sus fallos se conservaron en `docs/evidencias/integral_base_02.jsonl`.
+- Para la pregunta cuantitativa se escribió una prueba parcial que falló, se añadió una abstención conservadora y se obtuvo 14/15. Para la variante «rechazo» se escribió otra prueba que falló, se añadió el término y se obtuvo 15/15. La repetición tuvo resultados estructurados idénticos, con evidencias separadas y sin llamadas a Gemini.
+- La suite completa posterior obtuvo 155 pruebas aprobadas y 8 advertencias. Los contenedores temporales y redes se detuvieron. `docs/registro_ejecucion_integral.md` señala que el código no estaba confirmado y describe las imágenes; falta comprobar una ejecución frente a un commit identificable y completar revisión cruzada. El modo simulado no valida hechos ni cálculos reales.
+
+## 2026-12-18 — Defectos aislados del bloque 39
+
+- `verificar_defectos.py` modificó copias temporales, una a la vez, y ejecutó la prueba parcial correspondiente. Cuatro defectos fueron detectados: pérdida de fuente, respuesta sin fuente, cambio del nombre del modo y fin incorrecto del mes bisiesto. El código original no se modificó. La prueba no cubre todas las piezas ni sustituye la ejecución integral.
+
+## 2026-12-18 — Preparación de los bloques 38–41
+
+- Se consultaron las 12 páginas y se documentó la discrepancia del índice de 23530 en `docs/course_review_38_41.md`. Se prepararon API e interfaz en Compose; el modo de práctica es explícito, emplea corpus ficticio y no activa automáticamente un respaldo ante fallos del modo real. Se pasa un archivo Compose vacío y explícito para evitar leer `.env`.
+- La composición pasó `config --quiet` y sus dos imágenes se construyeron localmente. Las 23 pruebas parciales y de API pasaron con una advertencia; se comprobó la sintaxis de los nuevos scripts y que los 12 identificadores de escenarios son únicos. No se inició el stack ni se ejecutaron escenarios completos.
+- Se prepararon plan de pruebas, tabla de escenarios, bitácora, verificador de stack, generador de registro y plantilla de revisión cruzada. En ese momento la prueba de defectos estaba pendiente; su resultado posterior figura arriba. Siguen pendientes la revisión por un par o autorrevisión diferida, línea de base, iteraciones medidas, ejecución integral y verificación final. No se presentaron simulaciones como uso de Gemini ni se inventaron resultados.
+
 ## 2026-12-18 — Prueba final del bloque 37
 
 - Con autorización de la usuaria se ejecutó `verificar_imagen.py examia:0.1`: seis comprobaciones aprobadas, incluidos salud HTTP, usuario no root, dos rutas sin `.env` ni `.git`, 12 casos HTTP y estado `healthy`. No se llamó a Gemini. El contenedor temporal se detuvo y no quedó otro con su prefijo.
