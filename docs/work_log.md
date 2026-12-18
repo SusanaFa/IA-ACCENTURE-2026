@@ -1,5 +1,23 @@
 # Registro de trabajo
 
+## 2026-12-18 — Prueba final del bloque 37
+
+- Con autorización de la usuaria se ejecutó `verificar_imagen.py examia:0.1`: seis comprobaciones aprobadas, incluidos salud HTTP, usuario no root, dos rutas sin `.env` ni `.git`, 12 casos HTTP y estado `healthy`. No se llamó a Gemini. El contenedor temporal se detuvo y no quedó otro con su prefijo.
+- La evidencia está en `docs/registro_bloque_37.md`. La comprobación de archivos no cubre toda la imagen; no se probó una consulta RAG exitosa dentro del contenedor ni se garantiza una reconstrucción idéntica. La imagen no fue publicada.
+
+## 2026-12-18 — Construcción local de imagen del bloque 37
+
+- La usuaria informó que Docker 29.7.2 y su motor respondían en su terminal. Con acceso autorizado se encontró el ejecutable en el directorio local de Docker Desktop, fuera de la ruta habitual revisada inicialmente.
+- Se ejecutó `docker build -t examia:0.1 .` y terminó con código 0. La instalación de dependencias en la imagen emitió el aviso de pip por ejecutarse como root durante la construcción; el Dockerfile declara UID 10001 para la ejecución, que todavía no se ha verificado en un contenedor.
+- La imagen quedó construida localmente. No se ejecutó el contenedor ni se probó su salud, HTTP, usuario o contenido; la prueba final requiere la aprobación de la usuaria. La construcción no fija todas las dependencias transitivas y no acredita reproducibilidad exacta.
+
+## 2026-12-18 — Bloque 37: preparación de imagen
+
+- Se revisaron las páginas oficiales [23518](https://learning-pro.skillnest.com/mod/page/view.php?id=23518), [23519](https://learning-pro.skillnest.com/mod/page/view.php?id=23519) y [23520](https://learning-pro.skillnest.com/mod/page/view.php?id=23520). La actividad pide Dockerfile, exclusiones, construcción y ejecución reales, más verificaciones estáticas y del contenedor. Abrir las páginas puede actualizar su visualización; no se entregó ninguna actividad.
+- Se añadieron `Dockerfile`, `.dockerignore`, `requirements-container.txt`, `verificar_dockerfile.py` y `verificar_imagen.py`. Se mantienen las dependencias locales previas; el archivo específico de imagen contiene solo dependencias directas del servicio. La imagen se plantea sin root, con healthcheck y sin copiar evidencias o credenciales.
+- El verificador estático pasó 7 de 7 reglas orientativas y se comprobó la sintaxis del verificador de imagen. Docker no se encontró en PATH ni en la ruta habitual de Docker Desktop; no se instaló Docker ni se construyó o ejecutó ninguna imagen. Falta una prueba real del contenedor y el verificador de imagen no ha sido probado en ejecución.
+- El tag base `python:3.14-slim` es mutable y las dependencias transitivas no están bloqueadas. La comprobación de secretos del verificador de imagen revisa solo dos rutas conocidas; ninguna de estas comprobaciones demuestra seguridad general. RAG requiere montaje y configuración externos que aún no se han ensayado.
+
 ## 2026-12-18 — Pruebas finales autorizadas de los bloques 33–36
 
 - La usuaria autorizó las pruebas finales locales con datos ficticios. La suite completa obtuvo 145 pruebas aprobadas y 8 advertencias de depreciación de dependencias; no se llamó a Gemini.

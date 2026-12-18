@@ -2,6 +2,8 @@
 
 ## Estado actual — 2026-12-18
 
+- Bloque 37: siete controles estáticos y seis comprobaciones de imagen pasaron con Docker 29.7.2; los 12 casos HTTP funcionaron en el contenedor temporal. Evidencia y límites en `docs/registro_bloque_37.md`. Falta revisión de la usuaria y aprobación académica; no se probó RAG real dentro del contenedor.
+
 - Módulo 3, bloques 33–36: ficha, autorrevisión, API local y tabla de casos preparados. Pruebas finales autorizadas: 145 pruebas internas aprobadas y 12 casos HTTP locales aprobados, sin consulta RAG real en el servicio. Presupuesto y costo actual sin confirmar; verificadores académicos, contenedor y revisión académica pendientes. Véase `docs/course_review_33_36.md`.
 
 - Gate 2: revisión inicial de las tres páginas y cuatro autochequeos locales simulados en `docs/gate2_review.md`; quedan brechas de integración y evidencia final. No hay aprobación académica acreditada.

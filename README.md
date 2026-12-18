@@ -835,6 +835,18 @@ La documentación se encuentra en `http://127.0.0.1:8000/docs`. El servicio ofre
 
 La tabla `casos.py` contiene casos compartidos entre `tests/test_api.py`, `cliente_externo.py` y `registrar_pruebas.py`. La suite completa tuvo 145 pruebas aprobadas y la [prueba HTTP local](docs/registro_pruebas.md) pasó los 12 casos de la tabla. La consulta RAG exitosa de la suite se ejecutó con una respuesta simulada; la tabla HTTP externa no prueba una consulta RAG exitosa ni llama a Gemini. El prototipo no tiene autenticación y no debe exponerse públicamente ni procesar datos reales. Los registros de Uvicorn y dependencias, incluidas trazas de errores, no están auditados para información sensible.
 
+## Bloque 37 — imagen Docker local
+
+`Dockerfile`, `.dockerignore` y `requirements-container.txt` preparan una imagen del servicio con usuario no root y comprobación de salud. Las dependencias de la imagen están separadas sin alterar la instalación local existente. El contexto excluye credenciales e índices; la selección de prompt y el índice no se incluyen en la imagen. La etiqueta `python:3.14-slim` puede cambiar con el tiempo y las dependencias transitivas no están fijadas: aún no se garantiza una reconstrucción idéntica.
+
+```bash
+python verificar_dockerfile.py
+docker build -t examia:0.1 .
+python verificar_imagen.py examia:0.1
+```
+
+La comprobación estática pasó siete reglas orientativas. Se construyó localmente `examia:0.1` con Docker 29.7.2 y la [prueba final](docs/registro_bloque_37.md) pasó seis comprobaciones, incluidos los 12 casos HTTP. La revisión de archivos se limita a dos rutas y la prueba no incluye una consulta RAG exitosa. Para RAG se necesitarían configuración, índice y selección externos; la imagen por sí sola no configura Gemini. No usar datos reales ni exponer el puerto públicamente.
+
 Para sincronizar un índice de práctica existente, `src.rag_index.update_index(corpus_dir, index_dir, embeddings)` añade o actualiza fragmentos y retira los que ya no pertenecen al corpus. Conserva los fragmentos sin cambios y devuelve sus cantidades. Usa el mismo modelo de embeddings con el que se creó el índice y un solo proceso escritor; estas condiciones no se comprueban automáticamente. Si la actualización falla, hay que reintentarlo antes de abrir el índice. Se ha probado localmente con embeddings simulados, no con Gemini.
 
 La [revisión del Gate 2](docs/gate2_review.md) contrasta la rúbrica, los cuatro
