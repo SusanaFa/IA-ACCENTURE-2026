@@ -2,6 +2,8 @@
 
 ## Estado actual — 2026-12-18
 
+- Módulo 3, bloques 33–36: ficha, autorrevisión, API local y tabla de casos preparados. Las pruebas de desarrollo internas pasaron con simulaciones; la prueba final HTTP y su registro esperan aprobación de la usuaria. Presupuesto y costo actual sin confirmar; contenedor y revisión académica pendientes. Véase `docs/course_review_33_36.md`.
+
 - Gate 2: revisión inicial de las tres páginas y cuatro autochequeos locales simulados en `docs/gate2_review.md`; quedan brechas de integración y evidencia final. No hay aprobación académica acreditada.
 - Contraste oficial de las nueve páginas 30–32 completado: `docs/course_review_30_32.md` detalla requisitos, brechas originales y mejoras posteriores. La usuaria aceptó los puntajes iniciales de riesgo para el prototipo; sigue pendiente comprobar el plazo del bloque 30 y documentar los controles necesarios para producción.
 - Bloque 32: la usuaria aceptó las puntuaciones iniciales de siete riesgos para el prototipo ficticio; deben revisarse si cambia el alcance. Hay sensibilidad, dos versiones de prompt con huella y comparación, y revisión interactiva local. El archivo de selección puede fabricarse y no autentica a quien aprueba; falta una puerta segura con identidad y auditoría para un eventual despliegue real.

@@ -821,6 +821,20 @@ El flujo RAG comprueba que las respuestas mencionen al menos una fuente `.txt` r
 
 Los eventos propios de RAG evitan incluir deliberadamente preguntas y respuestas; se probaron con datos ficticios. El ensayo guarda preguntas y respuestas en JSONL y Chroma conserva los documentos indexados. No se han auditado todos los registros de dependencias o proveedores ni los controles de acceso y retención; utiliza este prototipo solo con datos ficticios.
 
+## Módulo 3 — bloques 33–36 en preparación
+
+La [ficha de diseño](docs/ficha_diseno_funcional.md), la [autorrevisión](docs/revision_alcance.md) y el [contraste de las consignas](docs/course_review_33_36.md) describen el alcance. Las horas disponibles y el costo actual no se han confirmado. El contenedor está previsto para una unidad posterior.
+
+El servicio de práctica está dividido en `servicio/schemas.py`, `servicio/logic.py`, `servicio/errors.py` y `servicio/main.py`. Con el entorno virtual activo y dependencias instaladas, desde la raíz:
+
+```bash
+python -m uvicorn servicio.main:app --host 127.0.0.1 --port 8000
+```
+
+La documentación se encuentra en `http://127.0.0.1:8000/docs`. El servicio ofrece `GET /health`, `GET /rules/{topic}`, `GET /periods/{year}/{month}` y `POST /queries`. Las reglas y períodos no llaman a Gemini. La consulta RAG devuelve 503 si no se configuran `EXAMIA_INDEX_DIR`, `EXAMIA_PROMPT_RELEASE`, `EXAMIA_GEMINI_MODEL` y `EXAMIA_EMBEDDING_MODEL`; también requiere la credencial del proveedor en el entorno y puede generar cargos. No lee `.env`. Usa solamente el índice y corpus ficticios de práctica, con el mismo modelo de embeddings de su creación.
+
+La tabla `casos.py` contiene casos compartidos entre `tests/test_api.py`, `cliente_externo.py` y `registrar_pruebas.py`. Los casos de desarrollo internos pasaron con respuestas simuladas; la prueba final con servidor HTTP real y su registro siguen pendientes de aprobación. El prototipo no tiene autenticación y no debe exponerse públicamente ni procesar datos reales. Los registros de Uvicorn y dependencias, incluidas trazas de errores, no están auditados para información sensible.
+
 Para sincronizar un índice de práctica existente, `src.rag_index.update_index(corpus_dir, index_dir, embeddings)` añade o actualiza fragmentos y retira los que ya no pertenecen al corpus. Conserva los fragmentos sin cambios y devuelve sus cantidades. Usa el mismo modelo de embeddings con el que se creó el índice y un solo proceso escritor; estas condiciones no se comprueban automáticamente. Si la actualización falla, hay que reintentarlo antes de abrir el índice. Se ha probado localmente con embeddings simulados, no con Gemini.
 
 La [revisión del Gate 2](docs/gate2_review.md) contrasta la rúbrica, los cuatro

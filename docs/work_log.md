@@ -1,5 +1,13 @@
 # Registro de trabajo
 
+## 2026-12-18 — Desarrollo de los bloques 33–36
+
+- Se consultaron las 12 páginas oficiales y se registró el contraste en `docs/course_review_33_36.md`. Se creó la ficha, un diagrama de arquitectura y una autorrevisión técnica; las horas disponibles y el costo de la situación actual siguen sin confirmarse, y no se simuló una revisión por un par.
+- Se instaló FastAPI 0.143.0 y se declararon FastAPI, Uvicorn 0.58.0 y httpx2 2.18.1. `pip check` informó que no hay conflictos. El entorno usa versiones de Uvicorn, Pydantic y httpx2 distintas de las propuestas en el ejemplo docente; falta verificación limpia final.
+- Se implementaron endpoints locales para salud, reglas, períodos y consulta RAG configurada explícitamente. Las reglas y períodos usan funciones existentes; RAG necesita índice ficticio, selección de prompt y credencial en entorno. No se inició un servidor externo ni se llamó a Gemini en este desarrollo.
+- Se prepararon una tabla compartida, pruebas internas, cliente externo y registro que no sobrescribe evidencias. Pruebas de desarrollo internas: 15 aprobadas con una advertencia de depreciación. Las pruebas finales con servidor real y su registro esperan aprobación de la usuaria. El servicio carece de autenticación y no está destinado a datos reales ni exposición pública.
+- El entorno no tenía Pillow para generar el diagrama; se creó el PNG con System.Drawing. La actividad de presupuesto con horas reales y los verificadores académicos no se han ejecutado. El contenedor pertenece a una unidad posterior y no existe todavía.
+
 ## 2026-12-18 — Actualización incremental del índice
 
 - Se añadió `update_index`: compara identificadores, contenido y metadatos; actualiza o añade fragmentos modificados, retira los ausentes y conserva sin recalcular los idénticos. Una marca persistente impide abrir normalmente el índice si la actualización falla; se puede reintentar. Las pruebas usan índices temporales y no modifican evidencias previas.
