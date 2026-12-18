@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-18 — Opción de revisión sin Docker
+
+- A petición de la usuaria se añadió al README un recorrido alternativo con Python, dos terminales y modo simulado, con sus propios puertos y pasos de apagado. Se distingue de la comprobación académica de Docker y Compose.
+- La guía se contrastó con las variables y puertos declarados en el código; todavía no se ha ejecutado de principio a fin desde una copia nueva. No se modificó la aplicación ni se usaron credenciales.
+
 ## 2026-12-18 — Reorganización del README
 
 - Por solicitud de la usuaria se reorganizó el README como una guía breve: alcance y reglas, requisitos, arranque, comprobación, apagado, pruebas y enlaces a documentación. La demostración principal usa el modo simulado y no requiere Gemini.

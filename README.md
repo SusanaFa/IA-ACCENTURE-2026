@@ -13,13 +13,12 @@ La versión actual es un **prototipo de práctica con datos ficticios**. Permite
 
 ## Requisitos
 
-Para probar la aplicación simulada necesitas:
+Elige una de estas opciones para probar la aplicación simulada:
 
-- Git y Docker Desktop con el motor iniciado y Docker Compose disponible.
-- Conexión a internet para descargar las imágenes y dependencias durante la primera construcción.
-- Los puertos locales **18000 y 18080** disponibles.
+- **Con Docker:** Git, Docker con Compose, conexión a internet para la primera construcción y puertos locales **18000 y 18080** libres.
+- **Sin Docker:** Git, Python **3.14**, conexión a internet para instalar dependencias y puertos **8000 y 8080** libres. Las instrucciones siguientes usan Windows con Git Bash.
 
-Para ejecutar las pruebas Python necesitas además **Python 3.14**. La práctica con Docker **no requiere una clave de Gemini**. Usa solamente datos ficticios: el prototipo no tiene autenticación y no está preparado para exposición pública ni para datos reales.
+Ninguna de estas opciones requiere una clave de Gemini. Usa solamente datos ficticios: el prototipo no tiene autenticación y no está preparado para exposición pública ni para datos reales.
 
 ## Variables de entorno
 
@@ -36,7 +35,11 @@ git clone https://github.com/SusanaFa/IA-ACCENTURE-2026.git
 cd IA-ACCENTURE-2026
 ```
 
-Si ya tienes una copia, abre la terminal en la carpeta que contiene `compose.yaml`. Comprueba Docker y construye la aplicación:
+Si ya tienes una copia, abre la terminal en la carpeta que contiene `compose.yaml`. Después elige una de las dos opciones.
+
+### Opción A: con Docker
+
+Comprueba Docker y construye la aplicación:
 
 ```bash
 docker --version
@@ -49,26 +52,54 @@ La primera construcción puede tardar varios minutos. Al terminar:
 - Documentación de la API: **http://127.0.0.1:18000/docs**
 - Salud de la API: **http://127.0.0.1:18000/health**
 
+### Opción B: sin Docker, con Python
+
+Desde la raíz del proyecto, en Git Bash, crea y activa un entorno virtual e instala las dependencias. Si la carpeta `venv` ya existe, omite el primer comando:
+
+```bash
+py -m venv venv
+source venv/Scripts/activate
+python -m pip install -r requirements.txt
+```
+
+En esa misma terminal inicia la API y déjala abierta:
+
+```bash
+EXAMIA_MODE=simulated EXAMIA_PROMPT_RELEASE=docs/evidencias/gate2_prompt_01.json python -m uvicorn servicio.main:app --host 127.0.0.1 --port 8000
+```
+
+Abre una **segunda terminal Git Bash** en la misma carpeta del proyecto, activa el entorno e inicia la interfaz:
+
+```bash
+source venv/Scripts/activate
+API_URL=http://127.0.0.1:8000 python interfaz/main.py
+```
+
+Deja ambas terminales abiertas. La interfaz queda en **http://127.0.0.1:8080** y la documentación de la API en **http://127.0.0.1:8000/docs**. La interfaz escucha en todas las interfaces de red del equipo: úsala únicamente en una red de confianza y solo con datos ficticios.
+
 ## Cómo comprobar que funciona
 
-1. Ejecuta el siguiente comando y comprueba que `api` e `interface` aparezcan como `healthy`:
+Si elegiste Docker, ejecuta el siguiente comando y comprueba que `api` e `interface` aparezcan como `healthy`:
 
    ```bash
    docker compose --env-file config/compose.defaults ps
    ```
 
-2. Abre la interfaz, escribe **«¿Qué exige la firma?»** y pulsa **Consultar**. La respuesta debe mostrar la fuente `02_firma.txt` y el modo `simulated`.
-3. Si quieres revisar los contratos disponibles, abre la documentación de la API. Encontrarás `GET /health`, `GET /rules/{topic}`, `GET /periods/{year}/{month}` y `POST /queries`.
+Para ambas opciones, abre la interfaz en la dirección indicada arriba, escribe **«¿Qué exige la firma?»** y pulsa **Consultar**. La respuesta debe mostrar la fuente `02_firma.txt` y el modo `simulated`.
+
+Si quieres revisar los contratos disponibles, abre la documentación de la API correspondiente a la opción elegida. Encontrarás `GET /health`, `GET /rules/{topic}`, `GET /periods/{year}/{month}` y `POST /queries`.
 
 La recuperación y el modelo de esta demostración son simulados. No validan el comportamiento de Gemini ni aseguran que una fuente respalde cada afirmación en casos no probados.
 
 ## Cómo detener
 
-Desde la misma carpeta y para detener la composición que iniciaste:
+Si usaste Docker, desde la misma carpeta detén la composición que iniciaste:
 
 ```bash
 docker compose --env-file config/compose.defaults down
 ```
+
+Si usaste Python, pulsa **Ctrl+C en cada una de las dos terminales**.
 
 ## Pruebas automatizadas
 
@@ -91,6 +122,8 @@ python verificar_stack.py --output docs/evidencias/escenarios_nuevos.jsonl
 ```
 
 El script inicia una composición temporal propia, ejecuta los escenarios con datos ficticios y la detiene al terminar. La última verificación desde una copia remota tuvo **155 pruebas aprobadas**, con 8 advertencias de dependencias, y **15 de 15 escenarios aprobados**. Detalles y límites: [revisión desde copia limpia](docs/revision_copia_limpia.md).
+
+La revisión de funcionalidad puede hacerse sin Docker. La comprobación específica del curso sobre la imagen y la composición sí requiere Docker con Compose. La guía sin Docker se preparó a partir del código actual y aún no se ha comprobado de principio a fin en una copia nueva.
 
 ## Problemas frecuentes
 
