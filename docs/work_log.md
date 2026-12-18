@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-18 — Repetición con código confirmado
+
+- Se confirmó el código de los bloques 38–41 en el commit local `9bb8400` y se repitieron los 15 escenarios de la composición: 15 aprobados, con componentes simulados y sin Gemini. Evidencias: `docs/evidencias/integral_commit_01.jsonl` y `docs/registro_integral_commit.md`. El generador no detectó cambios en las rutas de código que revisa.
+- Se conservaron la primera ejecución con cambios sin confirmar, sus fallos y las dos iteraciones. Falta reproducción desde clon limpio y revisión cruzada; la ejecución no supone aprobación académica ni aptitud para datos reales.
+
 ## 2026-12-18 — Ejecución integral autorizada de los bloques 38–41
 
 - La usuaria autorizó ejecutar la composición con datos ficticios. La primera corrida completó 12/12. Se añadieron tres controles: la línea de base ampliada fue 13/15 y sus fallos se conservaron en `docs/evidencias/integral_base_02.jsonl`.
