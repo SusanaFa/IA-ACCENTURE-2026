@@ -1,5 +1,11 @@
 # Registro de trabajo
 
+## 2026-12-18 — Pruebas finales autorizadas de los bloques 33–36
+
+- La usuaria autorizó las pruebas finales locales con datos ficticios. La suite completa obtuvo 145 pruebas aprobadas y 8 advertencias de depreciación de dependencias; no se llamó a Gemini.
+- Se inició Uvicorn temporalmente en `127.0.0.1` con puerto disponible y se detuvo al terminar. Los 12 casos compartidos pasaron mediante cliente HTTP real (4 válidos y 8 inválidos, con 404, 405 y 422); evidencia generada sin sobrescritura en `docs/registro_pruebas.md`.
+- La tabla HTTP externa no incluye una consulta RAG exitosa; el caso exitoso del endpoint en pytest usa un sustituto programado. No se verificaron por estas pruebas Gemini a través de la API, instalación limpia, verificadores de ficha ni controles de producción. Horas disponibles y costo actual siguen sin confirmar.
+
 ## 2026-12-18 — Desarrollo de los bloques 33–36
 
 - Se consultaron las 12 páginas oficiales y se registró el contraste en `docs/course_review_33_36.md`. Se creó la ficha, un diagrama de arquitectura y una autorrevisión técnica; las horas disponibles y el costo de la situación actual siguen sin confirmarse, y no se simuló una revisión por un par.
