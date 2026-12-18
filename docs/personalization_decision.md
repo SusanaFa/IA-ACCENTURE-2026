@@ -27,12 +27,16 @@ El método del curso está implementado en `src/personalization_method.py`: suma
 
 | Criterio del curso | Respuesta | Evidencia disponible |
 | --- | --- | --- |
-| La información cambia al menos una vez al mes | Desconocida | No hay seguimiento de cambios de fuentes durante tres meses. |
-| Al menos 3 de 20 respuestas incumplen formato o tono | Desconocida | No se ha evaluado esa muestra para el clasificador del bloque 29. |
+| La información cambia al menos una vez al mes | No, según la usuaria | Una vez definidas, las reglas no cambian fácilmente. No hay registro cuantitativo de tres meses; la respuesta se basa en la información de la usuaria. |
+| Al menos 3 de 20 respuestas incumplen formato o tono | No, en esta muestra | La ejecución ficticia tuvo 0/20 formatos inválidos; se comprobó JSON y categoría, no tono. |
 | Al menos 200 ejemplos etiquetados y revisión de calidad | No | Existen 16 ejemplos ficticios; no alcanzan el umbral orientativo ni hay revisión independiente de 20. |
-| Hasta dos intentos de entrenamiento o iteración en menos de un día | Desconocida | No se ha definido presupuesto o plazo para el proyecto. |
-| Dos o más variantes de comportamiento necesarias | Desconocida | No se ha confirmado una necesidad por centro, idioma o producto. |
+| Hasta dos intentos de entrenamiento o iteración en menos de un día | Desconocida | La usuaria indicó que por ahora no hay límites y que el plazo aún no está definido. El criterio une ambas condiciones con «o». |
+| Dos o más variantes de comportamiento necesarias | No, según la usuaria | La usuaria indicó que no hay tratos distintos por centro. Cada examen se revisa individualmente, lo que no implica versiones distintas del modelo. |
 
-Con una respuesta conocida y cuatro desconocidas, el código explora **16 escenarios hipotéticos**: RAG puede obtener entre 0 y 5 puntos, fine-tuning completo entre 0 y 1 y PEFT entre 0 y 5. Las tres técnicas pueden figurar entre las candidatas al considerar empates. Estos rangos no son un puntaje observado ni permiten presentar un ganador como hecho. El método incluye una función de sensibilidad y está probado con un caso de empate del curso; para calcular la sensibilidad del caso real faltan las cuatro respuestas con respaldo.
+La usuaria propuso un mes para comprobar y cerrar el criterio pendiente. Se fija como referencia de revisión el **18 de enero de 2027**; ese plazo no demuestra por sí mismo si se necesita iterar en menos de un día. No se ha creado un recordatorio automático.
+
+Con cuatro respuestas conocidas y el plazo desconocido, el código explora **dos escenarios**: si no se necesita iterar en menos de un día, las tres técnicas empatan con cero puntos; si sí se necesita, RAG obtiene 2, PEFT 1 y fine-tuning completo 0. No se elige automáticamente una ganadora mientras el plazo siga indefinido. El método incluye sensibilidad y conserva los empates; ambos escenarios son hipótesis, no un hecho sobre el plazo.
 
 La elección de RAG de este documento es por ahora una hipótesis cualitativa y debe contrastarse con los puntajes cuando existan los datos. No se ha medido el costo de preparar datos ni se ha confirmado qué corpus adicional debe incorporarse para uso real. Esas decisiones requieren revisión humana.
+
+Para la muestra se prepararon 20 consultas ficticias independientes en `src/classifier_evaluation.py`. La usuaria ejecutó la prueba real y la [traza](evidencias/clasificador_20_01.jsonl) muestra 0/20 formatos inválidos y 20/20 temas coincidentes. Es una sola corrida pequeña sobre ejemplos preparados para el ejercicio: no prueba generalización, tono ni rendimiento de un modelo ajustado. El nombre del modelo no quedó guardado en esa traza; el comando propuesto utilizaba `gemini-3.1-flash-lite`. No existe un clasificador de producción ni se necesitaron datos reales.

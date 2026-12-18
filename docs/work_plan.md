@@ -1,18 +1,18 @@
 # Plan de trabajo: bloques 21–23
 
-## Estado actual — 2026-12-17
+## Estado actual — 2026-12-18
 
-- Contraste oficial de las nueve páginas 30–32 completado: `docs/course_review_30_32.md` detalla requisitos, brechas originales y mejoras posteriores. Siguen pendientes las respuestas con evidencia del bloque 30, revisión de los puntajes de riesgo y controles de producción que el prototipo no tiene.
-- Bloque 32: siete riesgos con puntuaciones y sensibilidad provisionales, dos versiones de prompt con huella y comparación, y revisión interactiva local. El archivo de selección puede fabricarse y no autentica a quien aprueba; falta una puerta segura con identidad y auditoría para un eventual despliegue real.
+- Contraste oficial de las nueve páginas 30–32 completado: `docs/course_review_30_32.md` detalla requisitos, brechas originales y mejoras posteriores. La usuaria aceptó los puntajes iniciales de riesgo para el prototipo; sigue pendiente comprobar el plazo del bloque 30 y documentar los controles necesarios para producción.
+- Bloque 32: la usuaria aceptó las puntuaciones iniciales de siete riesgos para el prototipo ficticio; deben revisarse si cambia el alcance. Hay sensibilidad, dos versiones de prompt con huella y comparación, y revisión interactiva local. El archivo de selección puede fabricarse y no autentica a quien aprueba; falta una puerta segura con identidad y auditoría para un eventual despliegue real.
 - Bloque 31: trazabilidad con `contextvars`, conteos y motivos de descarte, y filtro heurístico con pausa ante sospecha; pruebas locales y limitaciones en `docs/rag_observability.md`.
-- Bloque 30: método del curso implementado y escenarios posibles documentados. La decisión es provisional: faltan cuatro respuestas respaldadas por evidencia para calcular el resultado propio y la sensibilidad del caso.
-- Bloque 29: dataset ficticio de 16 ejemplos y validador preparados y probados; pendiente revisión de la usuaria. No hay entrenamiento ni evaluación de un modelo personalizado.
+- Bloque 30: método del curso implementado, con cuatro respuestas conocidas según la usuaria y la muestra ficticia. El plazo de iteración sigue indefinido: quedan dos escenarios y la decisión continúa siendo provisional.
+- Bloque 29: dataset ficticio de 16 ejemplos y validador preparados, aprobados por la usuaria y registrados en el commit local `1ddb2ca`. No hay entrenamiento ni evaluación de un modelo personalizado.
 - Bloques 21–23: agente clásico y dos herramientas, memoria y documento de autonomía preparados; existe una corrida real con datos ficticios. La aprobación simulada es un ejercicio separado y la revisión académica sigue a cargo de la usuaria.
 - Bloques 24, 26 y 27: índice Chroma, recuperación y evaluación implementados. La corrida real con el corpus corregido cubre ocho consultas; una salvaguarda limitada se aplicó al caso de liberación. Las respuestas siguen sujetas a revisión humana.
 - Bloque 25: réplica guiada ejecutada en una carpeta temporal con embeddings reales y cinco elementos recuperados al reabrir el índice. El ejercicio no se entrega ni se commitea, según la actividad.
 - Bloque 28: tiempos y tokens de generación registrados, y costo de generación estimado de manera parcial. No se registraron tokens de embeddings y el costo total permanece desconocido. En una copia y entorno nuevos del mismo equipo, la usuaria confirmó Python 3.14.7, 91 pruebas aprobadas y `pip check` sin conflictos.
 - La usuaria decidió continuar sin esperar la medición del costo total de RAG. La copia limpia se verificó antes de declarar directamente `google-genai==3.9.0` para el bloque 29.
-- Los avances anteriores a la instalación limpia se subieron hasta `ba64348`. El registro de la instalación limpia y los cambios del bloque 29 aún no tienen commit; los índices Chroma locales y la réplica de práctica no deben añadirse al repositorio.
+- Los índices Chroma locales y la réplica de práctica no se añaden al repositorio. El estado de commits y sincronización se comprueba con `git status -sb`.
 
 Las secciones siguientes conservan el plan y las decisiones en orden histórico; cuando difieran de este resumen, prevalece el estado actual y el registro de trabajo.
 

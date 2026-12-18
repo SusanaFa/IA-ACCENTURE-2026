@@ -46,12 +46,21 @@ def sensitivity(answers: dict[str, bool]) -> dict:
 
 
 def main():
+    import json
+    from pathlib import Path
+    from src.classifier_evaluation import summarize_evidence
     from src.dataset_tuning import RAW_EXAMPLES
 
     # El umbral de cantidad no demuestra que las etiquetas sean correctas.
     known_dataset = False if len(RAW_EXAMPLES) < 200 else None
-    answers = {key: None for key in WEIGHTS}
-    answers["large_quality_dataset"] = known_dataset
+    evidence = Path("docs/evidencias/clasificador_20_01.jsonl")
+    format_problem = None
+    if evidence.is_file():
+        with evidence.open(encoding="utf-8") as file:
+            format_problem = summarize_evidence([json.loads(line) for line in file])["format_problem"]
+    answers = {"information_changes": False, "format_problem": format_problem,
+               "large_quality_dataset": known_dataset, "limited_budget_or_fast_iteration": None,
+               "multiple_variants": False}
     outcomes = possible_outcomes(answers)
     print(f"Ejemplos de práctica: {len(RAW_EXAMPLES)}; escenarios compatibles: {len(outcomes)}")
     for technique in TECHNIQUES:

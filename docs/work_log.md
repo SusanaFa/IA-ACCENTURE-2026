@@ -1,5 +1,32 @@
 # Registro de trabajo
 
+## 2026-12-18 — Verificación previa a revisión del Gate 2
+
+- Por solicitud de la usuaria se prepararon para commit y push la muestra ficticia de clasificación, su evidencia, la decisión y la matriz revisadas. Se conservan fuera los índices Chroma, el archivo local `main` y el cambio previo de `.gitignore`.
+- Suite ejecutada antes del commit: 115 pruebas aprobadas, siete advertencias, sin llamadas a la API. El costo total de RAG y el plazo del criterio de iteración permanecen documentados como pendientes; la usuaria autorizó no bloquear el avance por el costo.
+
+## 2026-12-18 — Revisión de la escala de riesgos
+
+- La usuaria consideró razonables la escala y los siete puntajes propuestos para el prototipo actual, que usa datos ficticios. La aprobación corresponde a estos valores iniciales, no a la puesta en producción ni al uso de datos reales.
+- Se actualizó la matriz para reflejar esa decisión. Las siete filas siguen al límite de categoría y deben reevaluarse si cambia el alcance o aparece nueva evidencia. Cambio documental; no se ejecutaron pruebas ni API.
+
+## 2026-12-18 — Plazo de revisión y escala propuesta
+
+- La usuaria propuso un mes para comprobar y cerrar el criterio temporal del bloque 30; se registró el 18 de enero de 2027 como fecha de referencia. No se asumió que el plazo de revisión resuelva si el sistema necesita iterar en menos de un día y no se creó un recordatorio automático.
+- Se añadió a `docs/ai_risk_matrix.md` una escala orientativa de probabilidad e impacto de 1 a 5, junto con la propuesta de puntajes ya existente. Son juicios iniciales para el prototipo ficticio, pendientes de revisión de la usuaria; no se interpretan como probabilidades estadísticas ni como aprobación para producción.
+
+## 2026-12-18 — Muestra real de clasificación y respuestas del método
+
+- La usuaria indicó que las reglas, una vez definidas, no suelen cambiar fácilmente; que no hay límites de intentos por ahora; que el plazo de iteración aún no está definido; y que no se necesitan variantes distintas por centro.
+- La usuaria ejecutó la muestra de 20 consultas ficticias. Se revisó la traza `docs/evidencias/clasificador_20_01.jsonl`: 0/20 salidas con formato inválido y 20/20 categorías coincidentes. El nombre del modelo no se guardó en el archivo. La muestra mide solo esos casos y no evalúa tono, generalización ni un modelo ajustado.
+- Se incorporó un resumen que recalcula los resultados desde las salidas y valida que los 20 casos correspondan a la muestra. Con las respuestas disponibles quedan dos escenarios posibles para el método, documentados en `docs/personalization_decision.md`; no se inventó una respuesta al plazo. Suite: 115 pruebas aprobadas y siete advertencias, sin nuevas llamadas a API durante la verificación local. Tras esa suite se añadió el modelo a los registros futuros y las tres pruebas de la muestra volvieron a pasar; la traza anterior se conservó sin modificar.
+
+## 2026-12-17 — Muestra de formato para el bloque 30
+
+- La usuaria indicó que de momento no hay límites de entrenamiento. La pregunta del curso combina ese aspecto con la necesidad de iterar en menos de un día, que sigue sin confirmar; no se asignó un booleano sin ambas piezas. También señaló que los casos deben revisarse uno por uno; queda por aclarar si se requieren variantes del comportamiento del sistema por centro u otro criterio.
+- Se prepararon 20 consultas ficticias, distintas de los 16 ejemplos de práctica, en `src/classifier_evaluation.py`. El ensayo puede registrar salidas de Gemini y distinguir formato JSON de acierto de tema; usarlo implica 20 llamadas reales y requiere la credencial en el entorno. No se han generado respuestas reales para esta muestra.
+- Se verificaron localmente equilibrio, ausencia de duplicados entre conjuntos y comportamiento de validación. Suite: 114 pruebas aprobadas y siete advertencias. No se usaron datos reales ni se llamó a API para estas pruebas.
+
 ## 2026-12-17 — Ajustes tras contrastar las consignas 30–32
 
 - Bloque 30: se implementaron puntuación, empates y sensibilidad del método. Con 16 ejemplos de práctica, el criterio de 200 ejemplos es falso; cuatro respuestas permanecen desconocidas. Se exploraron 16 escenarios hipotéticos sin presentarlos como hechos ni adjudicar una ganadora definitiva.
