@@ -814,3 +814,17 @@ selección local de versión. El flujo RAG exige una selección válida antes de
 consultar el índice o el modelo. El archivo puede fabricarse fuera del grafo:
 no autentica a la persona ni constituye una puerta segura de despliegue real.
 Las pruebas de aprobación y rechazo son locales y simuladas.
+
+## Gate 2 — revisión inicial
+
+El flujo RAG comprueba que las respuestas mencionen al menos una fuente `.txt` recuperada y no incluyan nombres `.txt` ajenos; si falla, pide revisión humana. Esta comprobación de nombres no verifica que cada afirmación esté respaldada por la fuente. En un [ensayo real posterior](docs/evidencias/gate2_trial_02.jsonl), ocho respuestas citaron fuentes recuperadas; el rechazo de citas inválidas se probó con modelos simulados.
+
+Los eventos propios de RAG evitan incluir deliberadamente preguntas y respuestas; se probaron con datos ficticios. El ensayo guarda preguntas y respuestas en JSONL y Chroma conserva los documentos indexados. No se han auditado todos los registros de dependencias o proveedores ni los controles de acceso y retención; utiliza este prototipo solo con datos ficticios.
+
+Para sincronizar un índice de práctica existente, `src.rag_index.update_index(corpus_dir, index_dir, embeddings)` añade o actualiza fragmentos y retira los que ya no pertenecen al corpus. Conserva los fragmentos sin cambios y devuelve sus cantidades. Usa el mismo modelo de embeddings con el que se creó el índice y un solo proceso escritor; estas condiciones no se comprueban automáticamente. Si la actualización falla, hay que reintentarlo antes de abrir el índice. Se ha probado localmente con embeddings simulados, no con Gemini.
+
+La [revisión del Gate 2](docs/gate2_review.md) contrasta la rúbrica, los cuatro
+criterios no compensables y la evidencia disponible. El autochequeo local
+`python -m pytest tests/test_gate2.py -q -p no:cacheprovider` aprobó cuatro
+pruebas con embeddings y respuestas simulados; no acredita por sí solo la
+aprobación académica ni la ejecución del flujo actual con la API real.

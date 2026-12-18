@@ -2,7 +2,7 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.messages import AIMessage
 import pytest
 
-from src.rag_index import create_index, open_index
+from src.rag_index import create_index, open_index, update_index
 from src.rag_evaluation import retrieval_metrics
 from src.rag_pipeline import answer_question, estimate_generation_cost
 from src.rag_corpus import load_corpus, split_corpus
@@ -39,6 +39,57 @@ def test_index_persists_and_reopens_without_overwriting(tmp_path):
         open_index(index_path, FakeEmbeddings(), corpus_dir=corpus)
 
 
+def test_incremental_index_synchronizes_and_avoids_reembedding_unchanged(tmp_path):
+    class CountingEmbeddings(FakeEmbeddings):
+        def __init__(self):
+            self.calls = []
+
+        def embed_documents(self, texts):
+            self.calls.extend(texts)
+            return super().embed_documents(texts)
+
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "keep.txt").write_text("Se conserva.", encoding="utf-8")
+    (corpus / "change.txt").write_text("Versión anterior.", encoding="utf-8")
+    (corpus / "remove.txt").write_text("Se elimina del corpus.", encoding="utf-8")
+    index_path = tmp_path / "index"
+    embeddings = CountingEmbeddings()
+    create_index(corpus, index_path, embeddings)
+    embeddings.calls.clear()
+    (corpus / "change.txt").write_text("Versión actualizada.", encoding="utf-8")
+    (corpus / "remove.txt").unlink()
+    (corpus / "new.txt").write_text("Documento nuevo.", encoding="utf-8")
+    assert update_index(corpus, index_path, embeddings) == {"updated": 2, "removed": 1, "unchanged": 1}
+    assert sorted(embeddings.calls) == ["Documento nuevo.", "Versión actualizada."]
+    index = open_index(index_path, embeddings, corpus_dir=corpus)
+    items = index._collection.get(include=["documents"])
+    assert dict(zip(items["ids"], items["documents"])) == {
+        "keep.txt:0": "Se conserva.", "change.txt:0": "Versión actualizada.", "new.txt:0": "Documento nuevo."}
+    embeddings.calls.clear()
+    assert update_index(corpus, index_path, embeddings) == {"updated": 0, "removed": 0, "unchanged": 3}
+    assert embeddings.calls == []
+
+
+def test_interrupted_index_update_blocks_open_and_can_be_retried(tmp_path):
+    class BrokenEmbeddings(FakeEmbeddings):
+        def embed_documents(self, texts):
+            raise RuntimeError("fallo simulado")
+
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "sample.txt").write_text("Original.", encoding="utf-8")
+    index_path = tmp_path / "index"
+    create_index(corpus, index_path, FakeEmbeddings())
+    (corpus / "sample.txt").write_text("Modificado.", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="fallo simulado"):
+        update_index(corpus, index_path, BrokenEmbeddings())
+    with pytest.raises(ValueError, match="incompleta"):
+        open_index(index_path, FakeEmbeddings())
+    assert update_index(corpus, index_path, FakeEmbeddings())["updated"] == 1
+    assert open_index(index_path, FakeEmbeddings(), corpus_dir=corpus).similarity_search("consulta", k=1)[0].page_content == "Modificado."
+
+
 def test_pipeline_measures_and_estimates_without_guessing_cost(tmp_path, reviewed_prompt):
     corpus = tmp_path / "corpus"
     corpus.mkdir()
@@ -72,6 +123,30 @@ def test_release_guard_requests_review_when_rule_is_not_retrieved(tmp_path, revi
     assert result["guard_applied"] is True
     assert "revisión humana" in result["answer"]
     assert "Respuesta simulada" in result["model_answer"]
+
+
+@pytest.mark.parametrize("response", [
+    "Una respuesta sin fuente.",
+    "Una respuesta [inventada.txt].",
+    "Una respuesta [02_firma.txt] y [inventada.txt].",
+    "Una respuesta [02_firma.txt] y [otra/inventada.txt].",
+    "Una respuesta [02_firma.txt.maliciosa].",
+])
+def test_invalid_citations_require_review(tmp_path, reviewed_prompt, response):
+    corpus = tmp_path / "corpus"
+    corpus.mkdir()
+    (corpus / "02_firma.txt").write_text("La firma es necesaria.", encoding="utf-8")
+    index = create_index(corpus, tmp_path / "index", FakeEmbeddings())
+    events = []
+
+    class Model:
+        def invoke(self, prompt):
+            return AIMessage(content=response)
+
+    result = answer_question(index, Model(), "firma", k=1, release_path=reviewed_prompt, event_sink=events.append)
+    assert "revisión humana" in result["answer"]
+    assert result["model_answer"] is None
+    assert any(event.get("reason") == "invalid_citations" for event in events)
 
 
 def test_metrics_count_unique_sources_and_require_relevance():

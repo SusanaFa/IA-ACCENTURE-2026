@@ -1,5 +1,43 @@
 # Registro de trabajo
 
+## 2026-12-18 — Actualización incremental del índice
+
+- Se añadió `update_index`: compara identificadores, contenido y metadatos; actualiza o añade fragmentos modificados, retira los ausentes y conserva sin recalcular los idénticos. Una marca persistente impide abrir normalmente el índice si la actualización falla; se puede reintentar. Las pruebas usan índices temporales y no modifican evidencias previas.
+- Resultado: 13 pruebas de RAG aprobadas y una advertencia de Chroma, con embeddings simulados. Se comprobaron alta, modificación, eliminación, reapertura, repetición sin cambios y recuperación tras fallo. No se ha probado con proveedor real. Se requiere el mismo modelo de embeddings y un único escritor: no se verifican automáticamente ni hay bloqueo concurrente. No usar con datos reales.
+- La suite completa posterior obtuvo 130 pruebas aprobadas y 7 advertencias de depreciación.
+
+## 2026-12-18 — Revisión de registros y salidas del Gate 2
+
+- Se revisaron los eventos `examia.rag`, el resultado devuelto, el JSONL del ensayo, la persistencia Chroma y la revisión de prompt. Se documentaron los destinos con contenido y los límites de la revisión en `docs/gate2_review.md`. Los JSONL y el índice son solo para el corpus ficticio; la huella de una fuente no garantiza anonimización.
+- Con datos ficticios se comprobaron los eventos propios para respuesta normal, cita inválida, contexto sospechoso y excepción. Resultado: 15 pruebas de observabilidad y Gate 2 aprobadas, una advertencia de Chroma. No se verificaron registros de proveedores o dependencias, consola de excepciones, controles de acceso, cifrado ni retención. No se afirma seguridad para datos reales.
+
+## 2026-12-18 — Ensayo real con validación de citas
+
+- La usuaria ejecutó ocho consultas con Gemini reutilizando el índice y la selección revisada; evidencia `docs/evidencias/gate2_trial_02.jsonl`. Todas terminaron y mencionaron fuentes recuperadas; las afirmaciones principales concuerdan con los documentos revisados. La salvaguarda de liberación se aplicó al caso correspondiente. Se recuperaron todos los fragmentos etiquetados relevantes en esta muestra.
+- Las respuestas reales no probaron el rechazo de fuentes inválidas; esa rama se verificó con simulaciones. La comprobación de nombres no demuestra respaldo semántico general ni registra el costo total de embeddings. La evidencia contiene preguntas y respuestas ficticias.
+
+## 2026-12-18 — Validación de referencias del Gate 2
+
+- Se exige que la respuesta mostrada cite al menos un archivo `.txt` recuperado y que las referencias `.txt` detectadas pertenezcan a los documentos recuperados; ante un fallo se solicita revisión humana y se descarta la respuesta original de ese resultado. Esto verifica nombres, no el respaldo semántico de cada afirmación; otros formatos pueden rechazarse. La respuesta original de la salvaguarda de liberación continúa como dato de diagnóstico, por lo que no debe mostrarse directamente sin revisión.
+- La primera suite tuvo 3 fallos porque los modelos simulados de observabilidad no citaban. Se ajustaron esas muestras y la suite obtuvo 123 pruebas aprobadas y 7 advertencias conocidas. Después se amplió el caso de rutas ajenas: 15 pruebas RAG/Gate 2 aprobadas y una advertencia. Falta ensayo real tras el cambio.
+
+## 2026-12-18 — Ensayo real integrado del Gate 2
+
+- La usuaria ejecutó la revisión interactiva del prompt v2 y el ensayo con Gemini, con corpus ficticio. El primer intento escribió `aprobar` en minúsculas y fue rechazado porque la interfaz exige `APROBAR`; posteriormente se creó la selección y el ensayo terminó.
+- Evidencias: `docs/evidencias/gate2_prompt_01.json` y `docs/evidencias/gate2_trial_01.jsonl`. Ocho consultas terminaron sin excepciones, citaron fuentes recuperadas y sus afirmaciones principales concuerdan con los documentos revisados. La salvaguarda de liberación se activó en un caso. Todos los fragmentos etiquetados relevantes se recuperaron en esta pequeña muestra.
+- Siguen pendientes la comprobación en instalación limpia, la validación general de citas y las demás brechas de `docs/gate2_review.md`. El ensayo guarda preguntas y respuestas ficticias y no mide el costo total de embeddings.
+
+## 2026-12-18 — Gate 2: preparación del ensayo integrado
+
+- Se repitió el autochequeo local: 4 pruebas aprobadas y una advertencia de depreciación de Chroma. El entorno aislado no pudo iniciar Python por permisos; la ejecución con acceso autorizado sí funcionó.
+- La sesión del asistente no dispone de una credencial de Gemini. El ensayo real queda pendiente de la ejecución interactiva por la usuaria: primero debe revisar el prompt y después ejecutar el ensayo con corpus ficticio. No se han consultado ni guardado credenciales.
+
+## 2026-12-18 — Revisión inicial del Gate 2
+
+- Se revisaron las tres páginas de la unidad Gate 2: 20481, 20482 y 20483. La rúbrica exige seis dimensiones con promedio mínimo de 80 % y cuatro condiciones no compensables: flujo íntegro, citas, logs sin datos sensibles y supervisión humana funcional.
+- `docs/gate2_review.md` contrasta cada criterio y conserva las brechas: ejecución real del flujo actual, validación de citas, revisión de todos los destinos de logs, supervisión humana y control de producción, actualización incremental del índice y verificación limpia final.
+- Se añadió `tests/test_gate2.py` usando Chroma y las funciones reales con embeddings y respuestas simulados. Resultado del autochequeo: cuatro pruebas aprobadas y una advertencia. Esto no demuestra que todas las respuestas reales citen correctamente ni acredita aprobación académica. Sin llamadas a API ni publicación de la entrega.
+
 ## 2026-12-18 — Verificación previa a revisión del Gate 2
 
 - Por solicitud de la usuaria se prepararon para commit y push la muestra ficticia de clasificación, su evidencia, la decisión y la matriz revisadas. Se conservan fuera los índices Chroma, el archivo local `main` y el cambio previo de `.gitignore`.

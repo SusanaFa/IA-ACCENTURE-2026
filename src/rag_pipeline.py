@@ -3,9 +3,19 @@
 from time import perf_counter
 from datetime import datetime, timezone
 from hashlib import sha256
+import re
 from src.rag_prompt import build_context, build_rag_prompt
 from src.rag_observability import filter_context, log_event, new_trace_id, trace_context
 from src.prompt_registry import read_released_prompt
+
+
+_SOURCE_REFERENCE = re.compile(r"(?<![\w.])([\w./\\-]+\.txt)(?![\w.])", re.IGNORECASE)
+
+
+def citations_match_sources(answer, sources):
+    """Comprueba nombres citados; no verifica que sustenten cada afirmación."""
+    cited = set(_SOURCE_REFERENCE.findall(answer))
+    return bool(cited) and cited <= set(sources)
 
 
 def answer_question(index, model, question: str, *, k: int = 3, event_sink=log_event, release_path=None):
@@ -60,6 +70,7 @@ def _answer_question(index, model, question, k, event_sink, trace_id, release_pa
     answer = model_answer
     guard_applied = False
     # Para consultas sobre liberación, expresa solo la regla confirmada.
+    needs_review = False
     if "liberaci" in question.lower():
         if any(doc.metadata.get("chunk_id") == "02_firma.txt:0" for doc in documents):
             answer = ("La firma del examen es requisito para cobrar al centro y pagar al médico; "
@@ -67,9 +78,18 @@ def _answer_question(index, model, question, k, event_sink, trace_id, release_pa
                       "el orden entre firma y liberación. [02_firma.txt]")
         else:
             answer = "No se recuperó la fuente de la regla de firma y liberación; se requiere revisión humana."
+            needs_review = True
         guard_applied = True
+    sources = [doc.metadata["source"] for doc in documents]
+    if not needs_review and not citations_match_sources(answer, sources):
+        # No presentar como respuesta una generación sin citas comprobables.
+        answer = "No se pudieron comprobar las citas de la respuesta; se requiere revisión humana."
+        model_answer = None
+        guard_applied = True
+        needs_review = True
+        event_sink({"event": "human_review_required", "reason": "invalid_citations"})
     result = {"answer": answer, "model_answer": model_answer, "guard_applied": guard_applied,
-            "sources": [doc.metadata["source"] for doc in documents],
+            "sources": sources,
             "chunk_ids": [doc.metadata["chunk_id"] for doc in documents],
             "retrieval_seconds": retrieval_seconds, "generation_seconds": model_seconds,
             "total_seconds": perf_counter() - started,
