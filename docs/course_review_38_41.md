@@ -8,3 +8,5 @@ Se consultaron las doce páginas oficiales: bloque 38 [23521](https://learning-p
 - **41:** ejecución con registro y límites de componentes reales, simulados o de respaldo. El modo simulado de práctica debe elegirse expresamente y no es un respaldo automático de Gemini. La primera evidencia declara el código sin confirmar; se repitió con el commit `9bb8400` y se registraron 15/15. Desde un clon remoto `e6636a5` se verificaron 155 pruebas y 15 escenarios, usando etiquetas de imagen separadas; detalle en `docs/revision_copia_limpia.md`. Falta la revisión cruzada humana.
 
 Las pruebas de desarrollo y la construcción de imágenes no equivalen a la aprobación académica. La usuaria se encarga de las entregas y pidió aprobar las pruebas finales.
+
+El contraste específico con las reglas de los verificadores está en `docs/revision_verificadores_38_41.md`. Los cuatro autochequeos son adaptaciones. La ejecución en vivo del control EJE pasó posteriormente en una composición temporal con el código actual, como se registra en `docs/work_log.md`; quedan pendientes la revisión humana y las comprobaciones de secretos no realizadas.

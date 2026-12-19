@@ -23,6 +23,14 @@ def test_query_adapts_injected_rag_without_external_calls(monkeypatch):
     assert response.json()["sources"] == ["regla.txt"]
 
 
+def test_public_sources_are_unique_without_changing_internal_fragment_evidence():
+    result = {"answer": "Respuesta [a.txt]", "sources": ["a.txt", "b.txt", "a.txt"],
+              "chunk_ids": ["a.txt:0", "b.txt:0", "a.txt:400"], "trace_id": "demo"}
+    output = logic.public_query_result(result, "simulated")
+    assert output["sources"] == ["a.txt", "b.txt"]
+    assert result["chunk_ids"] == ["a.txt:0", "b.txt:0", "a.txt:400"]
+
+
 def test_errors_do_not_echo_fictitious_secret(monkeypatch):
     marker = "dato-ficticio-privado"
     def fail(question):

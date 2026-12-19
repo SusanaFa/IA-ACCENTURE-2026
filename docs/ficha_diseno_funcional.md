@@ -24,7 +24,7 @@ Quienes concilian mensualmente exámenes necesitan revisar información de disti
 
 ### Alcance
 
-Imprescindible: RF-01, RF-02, RF-03, RF-04, RF-05. RF-05 está planificado, no implementado.
+Imprescindible: RF-01, RF-02, RF-03, RF-04, RF-05. El empaquetado de práctica se implementó y probó localmente; la reconstrucción exacta en el futuro no está garantizada.
 
 Deseable: ninguno por ahora.
 
@@ -38,7 +38,7 @@ Diagrama: docs/diagrama_arquitectura.png
 - Vector store: Chroma persistente de práctica con documentos ficticios; no es almacenamiento anonimizado.
 - Orquestación: flujo RAG y herramientas de reglas y período existentes en Python; el agente clásico es un componente separado.
 - Exposición: FastAPI local documenta los contratos y traduce errores; no autentica usuarios.
-- Empaquetado: contenedor previsto para una unidad posterior; todavía no implementado. Las claves se entregan mediante variables de entorno, fuera del código y de la imagen.
+- Empaquetado: imágenes locales para la API y la interfaz, con Compose en modo simulado. La base y dependencias transitivas no están fijadas por huella. Las claves se entregan mediante variables de entorno, fuera del código y de la imagen.
 
 ## 4. Criterios de aceptación
 
@@ -46,7 +46,7 @@ Diagrama: docs/diagrama_arquitectura.png
 - CA-02 (RF-02): GET `/periods/2024/2` devuelve 200 y el período `2024-02-01 a 2024-02-29`.
 - CA-03 (RF-03): una consulta de prueba con RAG configurado devuelve una respuesta y fuentes recuperadas o solicita revisión humana; comparar con los documentos.
 - CA-04 (RF-04): `/health` y `/openapi.json` responden 200 en el entorno local.
-- CA-05 (RF-05): en un futuro ensayo, el contenedor debe iniciar y responder a `/health`; pendiente de implementación.
+- CA-05 (RF-05): el contenedor debe iniciar y responder a `/health`; evidencia local previa en `docs/registro_bloque_37.md`, pendiente de repetición para cambios posteriores.
 - CA-06 (RNF-01): POST `/queries` con pregunta vacía o de 501 caracteres devuelve 422.
 - CA-07 (RNF-02): ante un error simulado con un marcador ficticio, el cuerpo HTTP no contiene ese marcador.
 - CA-08 (RNF-03): la tabla incluye al menos 3 válidos, 5 inválidos y respuestas 404, 405 y 422; ejecutar desde dos clientes.

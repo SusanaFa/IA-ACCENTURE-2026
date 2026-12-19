@@ -2,6 +2,10 @@
 
 ## Estado actual — 2026-12-18
 
+- Bloques 42–45 y Gate 3: se contrastaron las 15 páginas oficiales; la suite local pasó con 180 pruebas, la matriz registró 8/8 y la composición temporal pasó la comprobación de 15 escenarios. Se prepararon evidencia de riesgos, ejemplos de API, decisiones, límites y borradores de defensa y diapositivas. Faltan revisión humana de riesgos, verificación desde clon limpio, transferencia, presentación visual y ensayo; algunos verificadores conservan condiciones sin evaluar. Véase `docs/course_review_42_45.md`.
+
+- Verificadores 38–41: hay autochequeos adaptados y contraste en `docs/revision_verificadores_38_41.md`. Parciales pasa 5/5 con 13 pruebas; entrega espera revisión humana, ejecución en vivo está pendiente y registro detecta cambios de pruebas posteriores al commit. Las comprobaciones de secretos no se evaluaron.
+
 - Bloques 38–41: composición ejecutada con datos ficticios; línea de base de 13/15, dos ajustes hasta 15/15 y repetición idéntica. La reproducción técnica desde un clon remoto `e6636a5` tuvo 155 pruebas y 15 escenarios aprobados; usó etiquetas de imagen separadas. Sigue pendiente la revisión cruzada humana. Véanse `docs/course_review_38_41.md` y `docs/revision_copia_limpia.md`.
 
 - Bloque 37: siete controles estáticos y seis comprobaciones de imagen pasaron con Docker 29.7.2; los 12 casos HTTP funcionaron en el contenedor temporal. Evidencia y límites en `docs/registro_bloque_37.md`. Falta revisión de la usuaria y aprobación académica; no se probó RAG real dentro del contenedor.

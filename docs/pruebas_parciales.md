@@ -9,4 +9,4 @@ Todas usan datos ficticios, sin Docker, red ni proveedor. `python verificar_defe
 | Selección de modo | Modo y selección revisada | Resultado con modo explícito | Variables fijadas por pytest | `tests/parciales/test_practice_mode.py` | Alterar nombre del modo simulado | Sí |
 | Reglas y períodos | Tema o año y mes | Texto o ausencia conocida | Datos ficticios | `tests/parciales/test_practice_rules.py` | Cambiar fin de febrero bisiesto | Sí |
 
-Prueba de desarrollo observada: 23 pruebas parciales y de API aprobadas con una advertencia. Los cuatro defectos se probaron por separado en copias; no se afirma cobertura completa de todos los componentes del proyecto.
+Prueba de desarrollo posterior: 13 pruebas parciales aprobadas y cinco reglas del autochequeo adaptado `verificar_parciales.py` aprobadas. PAR-5 lee la declaración de la tabla y no reejecuta los defectos; el análisis de aislamiento es limitado. Los cuatro defectos se habían probado por separado en copias; no se afirma cobertura completa de todos los componentes del proyecto.

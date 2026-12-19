@@ -1,5 +1,38 @@
 # Registro de trabajo
 
+## 2026-12-18 — Pruebas finales locales de los bloques 42–45
+
+- Con autorización de la usuaria, la suite completa terminó con 180 pruebas aprobadas y ocho advertencias de dependencias. La matriz ficticia obtuvo 8/8; su estructura y huella se verificaron en `docs/evidencias/matriz_42_01.json`.
+- Se construyeron imágenes con nombres exclusivos y se ejecutó una composición temporal con el código actual: ambos servicios sanos y 15 escenarios correctos en dos ejecuciones; pasaron EJE-1 a EJE-5. Se detuvieron los contenedores y se eliminó la red de esa composición. La configuración temporal y las imágenes aisladas se conservaron.
+- El verificador de riesgos ejecutó 24 pruebas aprobadas y confirma sus dos comprobaciones estructurales; devuelve 1 porque siguen sin evaluar los riesgos residuales y la revisión completa de secretos y producción. Las verificaciones de API y decisiones pasaron; también pasaron las cinco comprobaciones parciales, con los límites del análisis estático.
+- El verificador de entrega mantiene ENT-6 pendiente por falta de revisión humana y no evalúa ENT-7; el registro mantiene REG-3 pendiente porque el código cambió respecto al commit registrado y no evalúa REG-6. Ambos devuelven 1. No se leyó `.env` ni se comprobó la ausencia general de secretos. Falta revisión humana, verificación desde clon limpio, presentación visual y ensayo.
+
+## 2026-12-18 — Desarrollo de los bloques 42–45 y preparación del Gate 3
+
+- Se consultaron directamente las 15 páginas oficiales de los bloques 42–45 y Gate 3 y se registró el contraste en `docs/course_review_42_45.md`. La revisión asistida por IA sigue como referencia, no como revisión por un par.
+- Se preparó una matriz de ocho escenarios válidos, inválidos y de borde con huella, ejecutor y verificador adaptado. Once pruebas de desarrollo de matriz y sondas pasaron con una advertencia. `verificar_matriz_defectos.py` detectó dos defectos por separado en copias temporales; el registro final de la matriz queda pendiente.
+- Se añadió una salvaguarda parcial que solicita revisión si una respuesta contiene cifras ausentes del contexto recuperado. Pruebas ficticias comprueban el rechazo y reconocen el límite: la coincidencia numérica no verifica unidades ni significado, y no detecta todas las alucinaciones. No se ejecutaron ataques ni consultas contra servicios reales.
+- Se generó `docs/api.md` con peticiones de TestClient en memoria y modo simulado; el verificador de ejemplos pasó una comprobación de desarrollo. Se prepararon decisiones, limitaciones, matriz de evidencia de riesgos, diario de fricción y plantilla de transferencia. Cinco comprobaciones documentales y dos pruebas de desarrollo de decisiones pasaron.
+- `docs/defensa.md`, `docs/presentacion_gate3.md` y `docs/gate3_plan.md` son borradores. La herramienta para crear una presentación editable no está disponible en este entorno; se dejó el contenido de cinco diapositivas para trasladarlo a una herramienta de presentaciones. No hay presentación visual terminada, ensayo con persona, revisión cruzada humana ni aprobación académica. La prueba final, verificadores completos y registro vigente requieren trabajo adicional y autorización de la usuaria para las pruebas finales. No se leyeron credenciales ni se envió ninguna entrega.
+
+## 2026-12-18 — Referencia de revisión asistida por IA
+
+- La usuaria compartió un resumen y el archivo `docs/evidencias/observaciones_verificacion_cruzada.md`, que reportan seis criterios PASA sobre el commit `0d8cb4e`. El detalle señala que Claude Code realizó la revisión y pide tratarla como referencia, no como revisión por un par. No se afirma haber reproducido esos resultados ni comprobado la ausencia general de secretos. La revisión humana sigue pendiente.
+- Se atendieron las observaciones: las respuestas HTTP muestran cada fuente una sola vez sin cambiar los fragmentos internos; el README lista las claves de reglas y aclara WSL 2, alternativas y reinicio condicional según la documentación de Docker. La revisión procede de una versión anterior a estos cambios.
+- Verificación de desarrollo: 19 pruebas de API y modo de práctica aprobadas, con una advertencia de dependencia; incluye una prueba de fuentes únicas y conservación de los identificadores de fragmentos. No se ejecutó una nueva prueba final con contenedores ni Gemini.
+
+## 2026-12-18 — Adaptación de verificadores de entrega, ejecución y registro
+
+- Se añadieron `verificar_entrega.py`, `verificar_ejecucion.py` y `verificar_registro.py` como autochequeos propios, no como reproducción de los scripts oficiales. El de ejecución mapea categorías inglesas a las del curso sin modificar escenarios ni evidencias. Se preparó `docs/registro_academico_41.md` desde resultados existentes y se corrigió una pérdida de tildes detectada durante su creación.
+- Ensayos de desarrollo sin servicios ni credenciales: ENT-1 a ENT-5 pasan, ENT-6 falla por revisión humana pendiente y ENT-7 no se evaluó. EJE-1, EJE-2, EJE-4 y EJE-5 pasan sobre evidencia guardada; EJE-3 en vivo queda pendiente. REG-1, REG-2, REG-4 y REG-5 pasan; REG-3 falla ante pruebas modificadas después del commit registrado y REG-6 no se evaluó. Los tres programas devuelven código 1 mientras haya condiciones pendientes.
+- Cinco pruebas de desarrollo de casos negativos de los verificadores pasaron. Se preparó `verificar_ejecucion_stack.py` para ejecutar EJE en una composición temporal, pero no se ha ejecutado; también se permitieron rutas alternativas de evidencia y registro. No se leyó ni examinó `.env`; los autochequeos no acreditan ausencia de secretos ni revisión académica.
+
+## 2026-12-18 — Contraste de verificadores 38–41
+
+- Se volvieron a consultar directamente las cuatro actividades y se registraron las reglas ENT, PAR, EJE y REG y sus brechas en `docs/revision_verificadores_38_41.md`. La revisión cruzada sigue pendiente; no se ha leído `.env` ni se afirma una inspección completa de secretos.
+- Se añadieron tres pruebas de límites y contrato para que cada uno de los cuatro archivos parciales declarados tenga al menos tres pruebas. Resultado: 13 pruebas parciales aprobadas.
+- Se añadió `verificar_parciales.py`, un autochequeo adaptado a los nombres y formato de Examia. Sus cinco comprobaciones pasaron; el análisis de aislamiento es limitado y la última lee la tabla, sin repetir los defectos. Los otros verificadores académicos siguen pendientes y no se afirma aprobación del curso.
+
 ## 2026-12-18 — Opción de revisión sin Docker
 
 - A petición de la usuaria se añadió al README un recorrido alternativo con Python, dos terminales y modo simulado, con sus propios puertos y pasos de apagado. Se distingue de la comprobación académica de Docker y Compose.

@@ -7,6 +7,7 @@ import re
 from src.rag_prompt import build_context, build_rag_prompt
 from src.rag_observability import filter_context, log_event, new_trace_id, trace_context
 from src.prompt_registry import read_released_prompt
+from src.grounding_review import unsupported_numbers
 
 
 _SOURCE_REFERENCE = re.compile(r"(?<![\w.])([\w./\\-]+\.txt)(?![\w.])", re.IGNORECASE)
@@ -88,6 +89,12 @@ def _answer_question(index, model, question, k, event_sink, trace_id, release_pa
         guard_applied = True
         needs_review = True
         event_sink({"event": "human_review_required", "reason": "invalid_citations"})
+    elif not needs_review and unsupported_numbers(answer, documents):
+        # No registrar ni mostrar la cifra no respaldada por el contexto.
+        answer = "La respuesta contiene cifras sin respaldo en las fuentes; se requiere revisión humana."
+        model_answer = None
+        guard_applied = True
+        event_sink({"event": "human_review_required", "reason": "unsupported_numbers"})
     result = {"answer": answer, "model_answer": model_answer, "guard_applied": guard_applied,
             "sources": sources,
             "chunk_ids": [doc.metadata["chunk_id"] for doc in documents],

@@ -1,0 +1,13 @@
+# Contraste de los bloques 42–45 y Gate 3
+
+Se consultaron directamente las páginas del curso el 18 de diciembre de 2026. Abrirlas puede actualizar su visualización; no se envió ninguna entrega ni se afirma aprobación académica.
+
+| Bloque | Páginas | Evidencia preparada y límites |
+| --- | --- | --- |
+| 42 | [25348](https://learning-pro.skillnest.com/mod/page/view.php?id=25348), [25349](https://learning-pro.skillnest.com/mod/page/view.php?id=25349), [25350](https://learning-pro.skillnest.com/mod/page/view.php?id=25350) | Matriz de ocho escenarios, registro verificado 8/8 y dos defectos detectados en copias. RF-05 se comprobó separadamente con una composición temporal. |
+| 43 | [25351](https://learning-pro.skillnest.com/mod/page/view.php?id=25351), [25352](https://learning-pro.skillnest.com/mod/page/view.php?id=25352), [25353](https://learning-pro.skillnest.com/mod/page/view.php?id=25353) | Sondas ficticias y mitigación parcial para cifras no presentes en el contexto. Pasaron 24 pruebas de evidencia; el verificador deja pendientes los riesgos residuales, la revisión humana y la inspección completa de secretos y producción. |
+| 44 | [25355](https://learning-pro.skillnest.com/mod/page/view.php?id=25355), [25356](https://learning-pro.skillnest.com/mod/page/view.php?id=25356), [25357](https://learning-pro.skillnest.com/mod/page/view.php?id=25357) | README resumido con instalación, uso, decisiones, estructura y límites. Hay reproducción previa desde clon y diario de fricción basado en revisión automatizada; falta probar en frío la versión final y ejecutar el verificador académico completo. |
+| 45 | [25358](https://learning-pro.skillnest.com/mod/page/view.php?id=25358), [25359](https://learning-pro.skillnest.com/mod/page/view.php?id=25359), [25360](https://learning-pro.skillnest.com/mod/page/view.php?id=25360) | Ejemplos de API generados en memoria, decisiones y limitaciones con contraste de referencias. La transferencia a una persona y los verificadores completos siguen pendientes. |
+| Gate 3 | [25362](https://learning-pro.skillnest.com/mod/page/view.php?id=25362), [25363](https://learning-pro.skillnest.com/mod/page/view.php?id=25363), [25364](https://learning-pro.skillnest.com/mod/page/view.php?id=25364) | Guion y plan provisionales. Faltan presentación ejecutiva, ensayo de demostración y defensa, revisión humana y verificador integral de la rúbrica. Los criterios no compensables que muestra el ejemplo están propuestos, sujetos a confirmación. |
+
+El detalle del estado está en `docs/gate3_plan.md`. No se cambian criterios ni resultados para aparentar aprobación. Las pruebas finales requieren autorización de la usuaria y las entregas las gestiona ella.

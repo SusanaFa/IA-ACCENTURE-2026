@@ -20,6 +20,8 @@ Elige una de estas opciones para probar la aplicación simulada:
 
 Ninguna de estas opciones requiere una clave de Gemini. Usa solamente datos ficticios: el prototipo no tiene autenticación y no está preparado para exposición pública ni para datos reales.
 
+En Windows, Docker Desktop suele usar WSL 2 y la instalación puede solicitar reiniciar el equipo; existen otras configuraciones compatibles. Consulta los [requisitos oficiales de Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/). Si `docker` no se reconoce después de instalarlo, abre una terminal nueva y vuelve a comprobarlo.
+
 ## Variables de entorno
 
 La composición ya configura el modo de práctica mediante `EXAMIA_MODE=simulated`, la selección de prompt con `EXAMIA_PROMPT_RELEASE` y la conexión interna entre servicios con `API_URL`. No tienes que definir estas variables para seguir los pasos de abajo.
@@ -89,6 +91,8 @@ Para ambas opciones, abre la interfaz en la dirección indicada arriba, escribe 
 
 Si quieres revisar los contratos disponibles, abre la documentación de la API correspondiente a la opción elegida. Encontrarás `GET /health`, `GET /rules/{topic}`, `GET /periods/{year}/{month}` y `POST /queries`.
 
+Para `GET /rules/{topic}`, las claves disponibles son `signature` (firma), `monthly_assignment` (imputación mensual pendiente) y `rejected_exam` (tratamiento de rechazados pendiente). Por ejemplo: `http://127.0.0.1:18000/rules/signature` con Docker o `http://127.0.0.1:8000/rules/signature` sin Docker.
+
 La recuperación y el modelo de esta demostración son simulados. No validan el comportamiento de Gemini ni aseguran que una fuente respalde cada afirmación en casos no probados.
 
 ## Cómo detener
@@ -123,6 +127,8 @@ python verificar_stack.py --output docs/evidencias/escenarios_nuevos.jsonl
 
 El script inicia una composición temporal propia, ejecuta los escenarios con datos ficticios y la detiene al terminar. La última verificación desde una copia remota tuvo **155 pruebas aprobadas**, con 8 advertencias de dependencias, y **15 de 15 escenarios aprobados**. Detalles y límites: [revisión desde copia limpia](docs/revision_copia_limpia.md).
 
+Los autochequeos adaptados `verificar_parciales.py`, `verificar_entrega.py`, `verificar_ejecucion.py` y `verificar_registro.py` se explican en [verificadores 38–41](docs/revision_verificadores_38_41.md). Algunos pasos siguen pendientes o sin evaluar; estos scripts no acreditan la revisión académica ni la ausencia de secretos.
+
 La revisión de funcionalidad puede hacerse sin Docker. La comprobación específica del curso sobre la imagen y la composición sí requiere Docker con Compose. La guía sin Docker se preparó a partir del código actual y aún no se ha comprobado de principio a fin en una copia nueva.
 
 ## Problemas frecuentes
@@ -133,6 +139,18 @@ La revisión de funcionalidad puede hacerse sin Docker. La comprobación especí
 - **Falta la selección de prompt:** comprueba que exista `docs/evidencias/gate2_prompt_01.json` en la copia. Es una selección de práctica, no una credencial.
 - **El archivo de resultados ya existe:** indica un nombre nuevo a `verificar_stack.py`; el programa no sobrescribe evidencias anteriores.
 
+## Decisiones técnicas
+
+La aplicación conserva reglas financieras explícitas y revisión humana; usa FastAPI para exponer consultas; y separa interfaz y API en Compose. La demostración usa recuperación y modelo simulados elegidos de forma explícita. El RAG con Chroma y Gemini es un recorrido distinto. Las alternativas, sus costos y el estado de cada elección están en [decisiones de arquitectura](docs/decisiones.md).
+
+## Estructura del repositorio
+
+`servicio/` contiene los contratos y la API; `interfaz/` la página de práctica; `src/` las herramientas y el flujo RAG; `tests/` las pruebas; y `docs/` las decisiones, matrices y evidencias. `compose.yaml` describe los servicios y `requirements.txt` reúne las dependencias del entorno local.
+
+## Limitaciones conocidas
+
+La aplicación no procesa reportes reales, no calcula ni ejecuta pagos, y no tiene controles de producción verificados. La recuperación simulada no demuestra el comportamiento de Gemini. La revisión de fuentes y cifras es parcial y no garantiza corrección semántica; la selección local de prompt no autentica a una persona. El inventario detallado está en [limitaciones](docs/limitaciones.md).
+
 ## Documentación y estado
 
 | Documento | Contenido |
@@ -140,8 +158,12 @@ La revisión de funcionalidad puede hacerse sin Docker. La comprobación especí
 | [Ficha de diseño](docs/ficha_diseno_funcional.md) | Problema, alcance, arquitectura, criterios y plan provisional. |
 | [Revisión cruzada](docs/verificacion_cruzada.md) | Pauta para la revisión humana del despliegue; pendiente de resultados. |
 | [Bloques 38–41](docs/course_review_38_41.md) | Contraste con las consignas y pendientes académicos. |
+| [Verificadores 38–41](docs/revision_verificadores_38_41.md) | Comprobaciones disponibles y requisitos pendientes de cada actividad. |
 | [Registro integral](docs/registro_integral_commit.md) | Evidencia de ejecución con componentes simulados y código identificado. |
 | [Bitácora de ajustes](docs/bitacora_ajustes.md) | Fallos observados, cambios y resultados de las iteraciones. |
+| [Ejemplos de API](docs/api.md) | Peticiones ficticias ejecutadas en memoria y respuestas observadas. |
+| [Matrices de prueba](docs/matriz_pruebas.md) y [riesgos](docs/matriz_riesgos_verificada.md) | Casos y mitigaciones parciales, con límites y pendientes. |
+| [Preparación del Gate 3](docs/gate3_plan.md) | Entregables, evidencia disponible y tareas pendientes. |
 | [Plan](docs/work_plan.md) y [registro de trabajo](docs/work_log.md) | Decisiones, avances, pruebas y limitaciones del proyecto. |
 | [README histórico](docs/readme_historico_bloques_1_41.md) | Contenido anterior, conservado como referencia de los bloques y ensayos. |
 

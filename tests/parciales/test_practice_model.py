@@ -16,3 +16,12 @@ def test_no_invented_source_without_context():
         def to_string(self):
             return "Sin contexto"
     assert "No hay fuente" in PracticeModel().invoke(EmptyPrompt()).text
+
+
+def test_model_preserves_first_retrieved_source(reviewed_prompt):
+    documents = [Document(page_content="Primera regla.", metadata={"source": "a.txt"}),
+                 Document(page_content="Segunda regla.", metadata={"source": "b.txt"})]
+    prompt = build_rag_prompt(reviewed_prompt).invoke({"question": "Consulta", "context": build_context(documents)})
+    answer = PracticeModel().invoke(prompt).text
+    assert "Primera regla." in answer and "[a.txt]" in answer
+    assert "[b.txt]" not in answer

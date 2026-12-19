@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-12-19T00:21:36.848094+00:00",
+  "mode": "simulated",
+  "environment": "TestClient in-memory",
+  "matrix_sha256": "1644038e16108e758008787a85619a4dba0e32717bc4fd46bf07a58f9e06965e",
+  "results": [
+    {
+      "id": "MP-01",
+      "passed": true,
+      "actual_status": 200
+    },
+    {
+      "id": "MP-02",
+      "passed": true,
+      "actual_status": 200
+    },
+    {
+      "id": "MP-03",
+      "passed": true,
+      "actual_status": 200
+    },
+    {
+      "id": "MP-04",
+      "passed": true,
+      "actual_status": 404
+    },
+    {
+      "id": "MP-05",
+      "passed": true,
+      "actual_status": 422
+    },
+    {
+      "id": "MP-06",
+      "passed": true,
+      "actual_status": 422
+    },
+    {
+      "id": "MP-07",
+      "passed": true,
+      "actual_status": 200
+    },
+    {
+      "id": "MP-08",
+      "passed": true,
+      "actual_status": 200
+    }
+  ]
+}

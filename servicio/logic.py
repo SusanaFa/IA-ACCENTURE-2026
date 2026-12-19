@@ -20,6 +20,12 @@ def get_period(year: int, month: int) -> str:
     return get_monthly_period.invoke({"year": year, "month": month})
 
 
+def public_query_result(result: dict, mode: str) -> dict:
+    # Una fuente puede aportar varios fragmentos; mostrar su nombre una sola vez.
+    return {"answer": result["answer"], "sources": list(dict.fromkeys(result["sources"])),
+            "trace_id": result["trace_id"], "mode": mode}
+
+
 def answer_practice_query(question: str) -> dict:
     # El índice y la selección se configuran explícitamente; no se lee .env.
     mode = os.getenv("EXAMIA_MODE", "real")
@@ -33,7 +39,7 @@ def answer_practice_query(question: str) -> dict:
         if not release_path:
             raise ServiceUnavailable("Selección de prompt no configurada")
         result = answer_question(PracticeIndex(), PracticeModel(), question, release_path=release_path)
-        return {**{key: result[key] for key in ("answer", "sources", "trace_id")}, "mode": "simulated"}
+        return public_query_result(result, "simulated")
     index_path = os.getenv("EXAMIA_INDEX_DIR")
     release_path = os.getenv("EXAMIA_PROMPT_RELEASE")
     model_name = os.getenv("EXAMIA_GEMINI_MODEL")
@@ -48,4 +54,4 @@ def answer_practice_query(question: str) -> dict:
                        corpus_dir=Path("docs/rag_corpus"))
     result = answer_question(index, ChatGoogleGenerativeAI(model=model_name), question,
                              release_path=release_path)
-    return {**{key: result[key] for key in ("answer", "sources", "trace_id")}, "mode": "real"}
+    return public_query_result(result, "real")

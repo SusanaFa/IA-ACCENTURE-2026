@@ -2,6 +2,20 @@
 
 Estado: pendiente. No se ha realizado una revisión por un par ni una autorrevisión diferida desde un clon limpio. El curso exige esperar al menos un día antes de la autorrevisión, si no hay un par disponible. No se presenta una revisión automática como revisión humana.
 
+## Referencia recibida con asistencia de IA
+
+La usuaria compartió una revisión realizada desde un clon limpio del commit `0d8cb4e`, el 18 de diciembre de 2026, en Windows 11 con Docker Desktop 4.103.0. El [detalle adjunto](evidencias/observaciones_verificacion_cruzada.md) señala que la realizó Claude Code, no una persona, y reporta PASA en VC-1 a VC-6. Debe tratarse como **referencia y no como revisión por un par**. Esos resultados fueron informados por el asistente revisor y no se reprodujeron aquí.
+
+Sobre VC-6, el detalle describe las búsquedas que informó haber realizado en archivos versionados, historial y rutas de las imágenes, e indica que la inspección tiene límites. No se han reproducido aquí esas búsquedas y no se acredita la ausencia general de secretos.
+
+Observaciones recibidas y tratamiento:
+
+- **Fuentes repetidas:** se decidió mostrar cada nombre una sola vez en la respuesta de la API, manteniendo los identificadores de fragmentos internos; el cambio requiere sus propias verificaciones.
+- **Claves de reglas:** se añadieron `signature`, `monthly_assignment` y `rejected_exam` al README.
+- **Instalación en Windows:** se enlazó la documentación oficial y se aclaró que WSL 2 es habitual, que existen otras configuraciones y que se reinicie si el instalador lo solicita. Si el comando no se reconoce, se recomienda abrir una terminal nueva.
+
+Esta referencia no completa la pauta humana siguiente ni constituye aprobación académica.
+
 Revisor: pendiente de identificar.
 
 Repositorio y commit revisados: pendientes.
