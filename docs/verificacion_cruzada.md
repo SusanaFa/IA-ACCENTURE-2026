@@ -2,6 +2,12 @@
 
 Estado: pendiente. No se ha realizado una revisión por un par ni una autorrevisión diferida desde un clon limpio. El curso exige esperar al menos un día antes de la autorrevisión, si no hay un par disponible. No se presenta una revisión automática como revisión humana.
 
+## Comprobación comunicada por la usuaria
+
+El 18 de diciembre de 2026, la usuaria informó que la aplicación respondió como esperaba y pudo detener Docker con el comando indicado. Compartió capturas de `/health` con `{"status":"ok"}`, de la documentación de la API y de la interfaz con una consulta de firma que muestra la fuente `02_firma.txt` y el modo `simulated`.
+
+La usuaria confirmó después que la copia está en `/c/Users/DELL/Desktop/examia-revision-final` y que su commit es `68984ac`. La salida compartida no contiene líneas de `git status --short`; no se dispone de una captura separada del estado inicial. Esta evidencia confirma los comportamientos visibles y el apagado comunicado. Quedan por confirmar el resultado de salud de ambos contenedores y si se cumplieron las condiciones de una autorrevisión diferida. No se ha informado una inspección de secretos. La comprobación de la usuaria no se presenta como transferencia a otra persona ni como revisión por un par.
+
 ## Referencia recibida con asistencia de IA
 
 La usuaria compartió una revisión realizada desde un clon limpio del commit `0d8cb4e`, el 18 de diciembre de 2026, en Windows 11 con Docker Desktop 4.103.0. El [detalle adjunto](evidencias/observaciones_verificacion_cruzada.md) señala que la realizó Claude Code, no una persona, y reporta PASA en VC-1 a VC-6. Debe tratarse como **referencia y no como revisión por un par**. Esos resultados fueron informados por el asistente revisor y no se reprodujeron aquí.

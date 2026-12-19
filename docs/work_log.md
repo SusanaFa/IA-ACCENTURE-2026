@@ -1,5 +1,10 @@
 # Registro de trabajo
 
+## 2026-12-18 — Comprobación comunicada por la usuaria
+
+- La usuaria informó que la aplicación respondió como esperaba y que pudo detener Docker mediante el comando documentado. Sus capturas muestran el endpoint `/health`, la documentación de la API y una consulta ficticia de firma con fuente `02_firma.txt` y modo `simulated`.
+- La usuaria confirmó la copia `/c/Users/DELL/Desktop/examia-revision-final` y el commit `68984ac`; la salida compartida no incluye líneas de cambios de `git status --short`. No hay una captura separada del estado inicial ni confirmación de salud de ambos contenedores; no se informó inspección de secretos. No se atribuye a esta comprobación la condición de revisión por un par ni de transferencia a otra persona. Véase `docs/verificacion_cruzada.md`.
+
 ## 2026-12-18 — Pruebas finales locales de los bloques 42–45
 
 - Con autorización de la usuaria, la suite completa terminó con 180 pruebas aprobadas y ocho advertencias de dependencias. La matriz ficticia obtuvo 8/8; su estructura y huella se verificaron en `docs/evidencias/matriz_42_01.json`.
